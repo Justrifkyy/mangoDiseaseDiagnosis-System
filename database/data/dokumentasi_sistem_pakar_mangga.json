@@ -1,0 +1,869 @@
+{
+  "meta": {
+    "appName": "Sistem Pakar Penyakit Mangga Harum Manis",
+    "title": "Penerapan Metode Naive Bayes pada Sistem Pakar Penyakit Mangga Harum Manis Berbasis Website di Desa A'bbulosibatang, Kabupaten Maros",
+    "author": "Wahyuni (130 2023 0110)",
+    "institution": "Program Studi Teknik Informatika, Fakultas Ilmu Komputer, Universitas Muslim Indonesia",
+    "year": 2027,
+    "type": "Sistem pakar berbasis website (tanpa dataset, tanpa training)",
+    "expert": "Pak Asaan, Koordinator Kawasan Kerja Bersama BRIN Makassar",
+    "language": "id",
+    "sourceNote": "Dokumen ini disusun dari proposal PDF. Bagian bertanda 'decision' atau 'recommended' adalah keputusan/saran tambahan di luar proposal."
+  },
+
+  "techStack": {
+    "backend": "PHP (native atau CodeIgniter/Laravel, bebas)",
+    "database": "MySQL",
+    "localServer": "XAMPP (Apache, MySQL, PHP)",
+    "editor": "Visual Studio Code",
+    "frontend": "HTML, CSS, JavaScript (disarankan Bootstrap 5 atau Tailwind agar mirip mockup)",
+    "icons": "Font Awesome atau Bootstrap Icons",
+    "browser": ["Google Chrome", "Mozilla Firefox"],
+    "os": "Windows 10 atau setara",
+    "passwordHashing": "password_hash() / password_verify() (bcrypt)",
+    "dbAccess": "PDO atau mysqli dengan prepared statement"
+  },
+
+  "actors": [
+    {
+      "id": "admin",
+      "name": "Admin",
+      "description": "Mengelola basis pengetahuan sistem.",
+      "permissions": [
+        "CRUD data penyakit",
+        "CRUD data gejala",
+        "CRUD rule base",
+        "CRUD nilai probabilitas",
+        "CRUD solusi penanganan",
+        "Melihat riwayat diagnosis semua petani (recommended)",
+        "Melakukan konsultasi (menu Konsultasi tampil di sidebar admin pada mockup)"
+      ]
+    },
+    {
+      "id": "petani",
+      "name": "Petani / User",
+      "description": "Petani mangga di Desa A'bbulosibatang yang mendiagnosis penyakit secara mandiri.",
+      "permissions": [
+        "Konsultasi: memilih gejala",
+        "Melihat hasil diagnosis dan solusi",
+        "Menyimpan dan melihat riwayat diagnosis miliknya",
+        "Melihat data penyakit, data gejala, rule base, nilai probabilitas (read-only)",
+        "Melihat informasi penyakit dan informasi sistem"
+      ]
+    }
+  ],
+
+  "designSystem": {
+    "note": "Nilai warna adalah pendekatan dari mockup (Gambar 7-19). Sesuaikan dengan selera saat implementasi.",
+    "style": "Minimalis, dashboard dengan sidebar gelap, konten putih, sudut membulat, tombol utama hitam.",
+    "colors": {
+      "sidebarBg": "#1F2328",
+      "sidebarText": "#E5E7EB",
+      "sidebarActiveBg": "#3A3F45",
+      "sidebarActiveText": "#FFFFFF",
+      "topbarBg": "#1F2328",
+      "topbarText": "#FFFFFF",
+      "pageBg": "#F5F6F7",
+      "contentBg": "#FFFFFF",
+      "cardBg": "#FFFFFF",
+      "cardBorder": "#E5E7EB",
+      "textPrimary": "#111827",
+      "textSecondary": "#6B7280",
+      "buttonPrimaryBg": "#1F2328",
+      "buttonPrimaryText": "#FFFFFF",
+      "buttonSecondaryBg": "#F3F4F6",
+      "buttonSecondaryText": "#111827",
+      "progressFill": "#1F2328",
+      "progressTrack": "#E5E7EB",
+      "danger": "#DC2626",
+      "success": "#16A34A",
+      "warning": "#D97706",
+      "modalOverlay": "rgba(31,35,40,0.85)"
+    },
+    "typography": {
+      "fontFamily": "'Inter', 'Noto Sans', system-ui, sans-serif",
+      "pageTitle": { "size": "28px", "weight": 700 },
+      "sectionTitle": { "size": "18px", "weight": 600 },
+      "body": { "size": "14px", "weight": 400 },
+      "caption": { "size": "12px", "weight": 400 },
+      "scientificName": { "style": "italic" }
+    },
+    "layout": {
+      "topbar": { "height": "48px", "left": "logo daun mangga + teks 'Sistem Pakar Penyakit Mangga Harum Manis'", "right": "ikon user + label peran (Admin / Petani)" },
+      "sidebar": { "width": "200px", "position": "kiri, di bawah topbar", "itemStyle": "ikon + label, item aktif disorot abu gelap dengan sudut membulat" },
+      "content": { "padding": "24px", "bg": "putih, sudut membulat" },
+      "responsive": "Sidebar collapse menjadi hamburger di layar < 768px (recommended, karena petani kemungkinan memakai HP)"
+    },
+    "components": {
+      "button": { "radius": "8px", "padding": "8px 16px", "variants": ["primary (hitam)", "secondary (abu terang)", "danger (merah)"] },
+      "input": { "radius": "8px", "border": "1px solid #E5E7EB", "leftIcon": true },
+      "table": { "header": "bold, garis bawah tipis", "rowHeight": "48px", "actionColumn": "ikon pensil (ubah) dan tempat sampah (hapus)" },
+      "pagination": "tombol < 1 2 3 >, halaman aktif berlatar hitam",
+      "tabs": "pill; tab aktif hitam teks putih, tab tidak aktif putih bergaris",
+      "stepper": "3 langkah: lingkaran bernomor, aktif hitam; label di samping",
+      "progressBar": "tinggi 12px, rounded, fill hitam, persentase di kanan",
+      "statCard": "ikon besar di atas, angka tebal, label di bawah",
+      "modal": "kartu putih di tengah, latar gelap transparan, ikon di atas, judul, deskripsi, 2 tombol"
+    },
+    "icons": {
+      "logo": "daun mangga (leaf)",
+      "dashboard": "home",
+      "dataPenyakit": "clipboard/leaf",
+      "dataGejala": "user-list/symptom",
+      "ruleBase": "users-cog/network",
+      "solusi": "lock/lightbulb",
+      "konsultasi": "search",
+      "riwayat": "clock/target",
+      "informasiPenyakit": "info/bug",
+      "informasiSistem": "info-circle",
+      "logout": "log-out"
+    }
+  },
+
+  "navigation": {
+    "admin": [
+      { "label": "Dashboard", "route": "/dashboard" },
+      { "label": "Data Penyakit", "route": "/penyakit" },
+      { "label": "Data Gejala", "route": "/gejala" },
+      { "label": "Rule Base & Probabilitas", "route": "/rule-base" },
+      { "label": "Solusi Penanganan", "route": "/solusi" },
+      { "label": "Konsultasi", "route": "/konsultasi" },
+      { "label": "Riwayat Diagnosa", "route": "/riwayat" },
+      { "label": "Informasi Penyakit", "route": "/informasi-penyakit" },
+      { "label": "Informasi Sistem", "route": "/informasi-sistem" },
+      { "label": "Logout", "action": "openLogoutModal" }
+    ],
+    "petani": [
+      { "label": "Dashboard", "route": "/dashboard" },
+      { "label": "Data Penyakit", "route": "/penyakit", "mode": "read-only" },
+      { "label": "Data Gejala", "route": "/gejala", "mode": "read-only" },
+      { "label": "Rule Base & Probabilitas", "route": "/rule-base", "mode": "read-only" },
+      { "label": "Konsultasi", "route": "/konsultasi" },
+      { "label": "Riwayat Diagnosis", "route": "/riwayat" },
+      { "label": "Informasi Penyakit", "route": "/informasi-penyakit" },
+      { "label": "Informasi Sistem", "route": "/informasi-sistem" },
+      { "label": "Logout", "action": "openLogoutModal" }
+    ]
+  },
+
+  "pages": [
+    {
+      "id": "login",
+      "figure": "Gambar 7",
+      "title": "Login",
+      "route": "/login",
+      "access": "publik",
+      "layout": "Dua kolom tanpa sidebar",
+      "design": {
+        "left": "Panel gelap dengan foto mangga hitam-putih, judul 'Sistem Pakar Penyakit Mangga Harum Manis', subjudul 'Membantu petani dalam mendiagnosis penyakit mangga secara mandiri menggunakan metode Naive Bayes.'",
+        "right": "Kartu putih berisi form"
+      },
+      "components": [
+        { "type": "heading", "text": "Login" },
+        { "type": "subtext", "text": "Silakan masuk untuk melanjutkan" },
+        { "type": "input", "name": "username", "placeholder": "Username", "icon": "user", "required": true },
+        { "type": "input", "name": "password", "inputType": "password", "placeholder": "Password", "icon": "lock", "required": true },
+        { "type": "select", "name": "peran", "placeholder": "Pilih Peran", "icon": "badge", "options": ["Admin", "Petani"], "required": true },
+        { "type": "button", "label": "Login", "variant": "primary", "fullWidth": true }
+      ],
+      "behavior": [
+        "Validasi semua field wajib diisi",
+        "Cocokkan username dan password_verify; peran yang dipilih harus sama dengan akun.peran",
+        "Berhasil: simpan session (id_akun, peran, nama) lalu redirect ke /dashboard",
+        "Gagal: tampilkan pesan 'Username, password, atau peran salah' tanpa menyebut field mana yang salah"
+      ],
+      "links": [{ "label": "Belum punya akun? Daftar", "route": "/register", "status": "recommended" }]
+    },
+    {
+      "id": "register",
+      "title": "Registrasi Petani",
+      "status": "recommended (tidak ada di mockup, tetapi tabel user butuh nama dan alamat)",
+      "route": "/register",
+      "access": "publik",
+      "components": [
+        { "type": "input", "name": "nama", "required": true },
+        { "type": "input", "name": "alamat", "required": true },
+        { "type": "input", "name": "username", "required": true, "unique": true },
+        { "type": "input", "name": "password", "inputType": "password", "minLength": 6, "required": true },
+        { "type": "button", "label": "Daftar" }
+      ],
+      "behavior": ["Peran otomatis 'petani'", "Admin dibuat manual lewat seeder database"]
+    },
+    {
+      "id": "dashboard-admin",
+      "figure": "Gambar 8",
+      "title": "Dashboard",
+      "route": "/dashboard",
+      "access": "admin",
+      "subtitle": "Selamat datang, Admin",
+      "components": [
+        {
+          "type": "statCards",
+          "items": [
+            { "label": "Penyakit", "icon": "leaf", "value": "COUNT(data_penyakit)", "mockValue": 3 },
+            { "label": "Gejala", "icon": "users", "value": "COUNT(data_gejala)", "mockValue": 18 },
+            { "label": "Rule Base", "icon": "document", "value": "COUNT(rule_base)", "mockValue": 27, "note": "Mockup menulis 27, padahal Tabel Rule Base berisi 31. Pakai angka dari database (31)." },
+            { "label": "Solusi", "icon": "bulb", "value": "COUNT(solusi)", "mockValue": 3 }
+          ]
+        },
+        {
+          "type": "infoCard",
+          "icon": "leaf",
+          "title": "Sistem Pakar Penyakit Mangga Harum Manis",
+          "text": "Sistem ini digunakan untuk membantu mendiagnosis penyakit tanaman mangga harum manis berdasarkan gejala yang dipilih dengan metode inferensi forward chaining dan perhitungan probabilitas Naive Bayes."
+        }
+      ],
+      "purpose": "Ringkasan sistem dan pusat navigasi admin."
+    },
+    {
+      "id": "dashboard-petani",
+      "title": "Dashboard Petani",
+      "status": "recommended (tidak ada di mockup, mengikuti pola dashboard admin)",
+      "route": "/dashboard",
+      "access": "petani",
+      "subtitle": "Selamat datang, {nama}",
+      "components": [
+        { "type": "statCards", "items": [{ "label": "Total Konsultasi Saya", "value": "COUNT(konsultasi WHERE id_user)" }, { "label": "Diagnosis Terakhir", "value": "nama penyakit + tanggal" }] },
+        { "type": "infoCard", "text": "Teks yang sama dengan dashboard admin" },
+        { "type": "button", "label": "Mulai Konsultasi", "route": "/konsultasi", "variant": "primary" }
+      ]
+    },
+    {
+      "id": "data-penyakit",
+      "figure": "Gambar 9",
+      "title": "Data Penyakit",
+      "route": "/penyakit",
+      "access": { "admin": "CRUD", "petani": "read-only" },
+      "components": [
+        { "type": "pageHeader", "title": "Data Penyakit", "rightButton": { "label": "+ Tambah Penyakit", "visibleFor": "admin", "opens": "modal-form-penyakit" } },
+        {
+          "type": "table",
+          "columns": ["No", "Kode Penyakit", "Nama Penyakit", "Aksi"],
+          "actionsForAdmin": ["ubah (pensil)", "hapus (tempat sampah)"],
+          "dataSource": "data_penyakit",
+          "pagination": { "perPage": 10 }
+        }
+      ],
+      "formModal": {
+        "id": "modal-form-penyakit",
+        "fields": [
+          { "name": "kode_penyakit", "label": "Kode Penyakit", "type": "text", "example": "P01", "unique": true, "required": true },
+          { "name": "nama_penyakit", "label": "Nama Penyakit", "type": "text", "required": true },
+          { "name": "penyebab", "label": "Penyebab (nama ilmiah)", "type": "text", "required": true },
+          { "name": "deskripsi", "label": "Deskripsi", "type": "textarea" },
+          { "name": "nilai_prior", "label": "Nilai Prior P(H)", "type": "number", "step": 0.01, "min": 0, "max": 1, "default": 0.33 }
+        ]
+      },
+      "behavior": [
+        "Hapus meminta konfirmasi dialog",
+        "Hapus ditolak jika penyakit masih dipakai rule, probabilitas, atau solusi (atau cascade delete, pilih salah satu)"
+      ]
+    },
+    {
+      "id": "data-gejala",
+      "figure": "Gambar 10",
+      "title": "Data Gejala",
+      "route": "/gejala",
+      "access": { "admin": "CRUD", "petani": "read-only" },
+      "components": [
+        { "type": "pageHeader", "title": "Data Gejala", "rightButton": { "label": "+ Tambah Gejala", "visibleFor": "admin" } },
+        {
+          "type": "table",
+          "columns": ["No", "Kode Gejala", "Nama Gejala", "Aksi"],
+          "dataSource": "data_gejala",
+          "pagination": { "perPage": 10, "note": "18 gejala = 2 halaman, sesuai mockup (1, 2)" }
+        }
+      ],
+      "formModal": {
+        "fields": [
+          { "name": "kode_gejala", "type": "text", "example": "G01", "unique": true, "required": true },
+          { "name": "nama_gejala", "type": "textarea", "required": true },
+          { "name": "deskripsi", "type": "textarea" }
+        ]
+      },
+      "note": "Nama gejala di mockup (mis. 'Daun menguning', 'Buah berjamur') tidak sama dengan Tabel 2. Gunakan teks Tabel 2 (lihat seedData.symptoms)."
+    },
+    {
+      "id": "rule-base",
+      "figure": "Gambar 11",
+      "title": "Rule Base",
+      "route": "/rule-base",
+      "access": { "admin": "CRUD", "petani": "read-only" },
+      "components": [
+        { "type": "pageHeader", "title": "Rule Base" },
+        { "type": "tabs", "items": [{ "label": "Rule Base", "default": true }, { "label": "Nilai Probabilitas", "target": "rule-base-probabilitas" }] },
+        {
+          "type": "table",
+          "columns": ["No", "Kode Rule", "Kondisi (IF)", "Kesimpulan (THEN)", "Aksi (admin)"],
+          "dataSource": "rule_base JOIN detail_rule",
+          "pagination": { "perPage": 10, "note": "31 rule = 4 halaman" }
+        }
+      ],
+      "formModal": {
+        "fields": [
+          { "name": "kode_rule", "type": "text", "example": "R1", "unique": true },
+          { "name": "gejala", "type": "multiSelect", "source": "data_gejala", "min": 2, "note": "Disimpan di detail_rule; relasi class diagram 2..*" },
+          { "name": "id_penyakit", "type": "select", "source": "data_penyakit", "label": "Kesimpulan (THEN)" }
+        ]
+      }
+    },
+    {
+      "id": "rule-base-probabilitas",
+      "figure": "Gambar 12",
+      "title": "Nilai Probabilitas Gejala terhadap Penyakit",
+      "route": "/rule-base?tab=probabilitas",
+      "access": { "admin": "CRUD (ubah nilai)", "petani": "read-only" },
+      "components": [
+        {
+          "type": "table",
+          "columns": ["No", "Kode Gejala", "Nama Gejala", "P01 (Antraknosa)", "P02 (Embun Tepung)", "P03 (Embun Jelaga)"],
+          "dataSource": "nilai_probabilitas pivot per gejala",
+          "pagination": { "perPage": 5, "note": "mockup menampilkan 4 halaman; 18 gejala / 5 = 4 halaman" }
+        }
+      ],
+      "behavior": ["Nilai desimal 0 sampai 1", "Admin bisa mengubah nilai lewat modal atau edit inline"],
+      "note": "Nilai di mockup (mis. G01 = 0,85 / 0,10 / 0,05) berbeda dengan Tabel 4 (0,85 / 0 / 0). Pakai Tabel 4 (lihat seedData.likelihoods)."
+    },
+    {
+      "id": "solusi-penanganan",
+      "figure": "Gambar 13",
+      "title": "Solusi Penanganan",
+      "route": "/solusi",
+      "access": { "admin": "CRUD", "petani": "ditampilkan lewat halaman Hasil Diagnosis dan Informasi Penyakit" },
+      "components": [
+        { "type": "pageHeader", "title": "Solusi Penanganan", "rightButton": { "label": "+ Tambah Solusi", "visibleFor": "admin" } },
+        { "type": "table", "columns": ["No", "Kode Solusi", "Penyakit", "Penanganan", "Aksi"], "dataSource": "solusi JOIN data_penyakit" }
+      ],
+      "formModal": {
+        "fields": [
+          { "name": "kode_solusi", "type": "text", "example": "S01", "unique": true },
+          { "name": "id_penyakit", "type": "select", "source": "data_penyakit" },
+          { "name": "deskripsi_solusi", "type": "textarea", "hint": "Tulis langkah dipisah titik koma atau baris baru" }
+        ]
+      }
+    },
+    {
+      "id": "konsultasi-step1",
+      "figure": "Gambar 14",
+      "title": "Konsultasi Diagnosis, Langkah 1: Pilih Gejala",
+      "route": "/konsultasi",
+      "access": ["petani", "admin"],
+      "components": [
+        { "type": "pageHeader", "title": "Konsultasi Diagnosis" },
+        { "type": "stepper", "steps": ["Pilih Gejala", "Proses Diagnosis", "Hasil"], "active": 1 },
+        { "type": "sectionTitle", "text": "Pilih Gejala yang Dialami:" },
+        { "type": "searchInput", "placeholder": "Cari gejala...", "behavior": "filter client-side pada daftar gejala" },
+        { "type": "checkboxList", "item": "{kode_gejala} - {nama_gejala}", "source": "data_gejala (18 item)", "example": "G01 - Bercak/bintik hitam pada kulit buah, awalnya kecil lalu membesar" },
+        { "type": "button", "label": "Lanjutkan →", "variant": "primary", "align": "right" }
+      ],
+      "validation": ["Minimal 1 gejala dipilih (recommended minimal 2 agar sesuai rule), jika kosong tampilkan 'Pilih minimal satu gejala'"],
+      "behavior": ["Tombol Lanjutkan mengirim POST gejala[] ke /konsultasi/proses"],
+      "recommended": "Kelompokkan checkbox per bagian tanaman (buah, daun, bunga, kebun) atau tampilkan counter 'n gejala dipilih'."
+    },
+    {
+      "id": "konsultasi-step2",
+      "title": "Konsultasi Diagnosis, Langkah 2: Proses Diagnosis",
+      "route": "/konsultasi/proses",
+      "access": ["petani", "admin"],
+      "components": [
+        { "type": "stepper", "active": 2 },
+        { "type": "loadingState", "text": "Sistem sedang menelusuri aturan dan menghitung probabilitas..." }
+      ],
+      "behavior": [
+        "Backend menjalankan Mesin_Diagnosis: Forward Chaining, lalu Naive Bayes (lihat bagian algorithm)",
+        "Simpan konsultasi, detail_konsultasi, dan hasil_diagnosis",
+        "Otomatis redirect ke /konsultasi/hasil/{id_konsultasi} (boleh langsung tanpa layar loading)"
+      ]
+    },
+    {
+      "id": "konsultasi-step3-hasil",
+      "figure": "Gambar 15",
+      "title": "Hasil Diagnosis",
+      "route": "/konsultasi/hasil/{id_konsultasi}",
+      "access": ["petani", "admin"],
+      "components": [
+        { "type": "pageHeader", "title": "Hasil Diagnosis" },
+        {
+          "type": "resultCard",
+          "icon": "leaf besar di kiri",
+          "fields": [
+            { "label": "Penyakit yang terdeteksi:", "value": "{nama_penyakit} ({kode_penyakit})", "style": "judul besar tebal" },
+            { "label": "Nama ilmiah", "value": "({penyebab})", "style": "kecil, abu" },
+            { "label": "Tingkat Keyakinan:", "value": "progress bar + {persen}%" }
+          ]
+        },
+        { "type": "list", "title": "Gejala yang dipilih:", "item": "{kode_gejala} - {nama_gejala}" },
+        {
+          "type": "buttonGroup",
+          "items": [
+            { "label": "Lihat Detail Penyakit", "action": "buka /informasi-penyakit?id={id_penyakit}" },
+            { "label": "Solusi Penanganan", "action": "tampilkan solusi (modal atau section di bawah)" },
+            { "label": "Simpan Riwayat", "action": "tandai hasil sebagai tersimpan" }
+          ]
+        }
+      ],
+      "edgeCase": [
+        "Tidak ada rule cocok: tampilkan 'Gejala yang dipilih belum cukup untuk menentukan penyakit. Tambahkan gejala lain.' dan tombol 'Kembali'",
+        "Tingkat keyakinan < 50%: tampilkan peringatan 'Hasil kurang meyakinkan, konsultasikan dengan penyuluh/pakar'"
+      ],
+      "note": "Angka 87,5% di mockup hanya contoh. Nilai asli dihitung sistem."
+    },
+    {
+      "id": "riwayat-diagnosis",
+      "figure": "Gambar 16",
+      "title": "Riwayat Diagnosis",
+      "route": "/riwayat",
+      "access": { "petani": "milik sendiri", "admin": "semua (recommended)" },
+      "components": [
+        { "type": "table", "columns": ["No", "Tanggal", "Penyakit", "Tingkat Keyakinan", "Aksi"], "dateFormat": "DD-MM-YYYY", "actions": ["lihat detail (ikon mata)"], "pagination": true, "dataSource": "hasil_diagnosis JOIN konsultasi JOIN data_penyakit" }
+      ],
+      "recommended": "Admin: tambah kolom Nama Petani dan filter tanggal."
+    },
+    {
+      "id": "riwayat-detail",
+      "title": "Detail Riwayat",
+      "status": "recommended",
+      "route": "/riwayat/{id_konsultasi}",
+      "components": [{ "type": "reuse", "page": "konsultasi-step3-hasil", "mode": "read-only tanpa tombol Simpan Riwayat" }]
+    },
+    {
+      "id": "informasi-penyakit",
+      "figure": "Gambar 17",
+      "title": "Informasi Penyakit",
+      "route": "/informasi-penyakit",
+      "access": ["petani", "admin"],
+      "components": [
+        { "type": "pageHeader", "title": "Informasi Penyakit" },
+        { "type": "tabs", "items": ["Antraknosa", "Embun Tepung", "Embun Jelaga"], "source": "data_penyakit" },
+        {
+          "type": "detailCard",
+          "title": "{nama_penyakit} ({kode_penyakit})",
+          "rows": [
+            { "label": "Nama Ilmiah", "value": "{penyebab}" },
+            { "label": "Gejala Utama", "value": "ringkasan gejala dari data_gejala" },
+            { "label": "Penyebab", "value": "Cendawan/jamur {penyebab}" }
+          ],
+          "section": { "title": "Cara Penanganan:", "format": "bullet list dari solusi.deskripsi_solusi" }
+        }
+      ]
+    },
+    {
+      "id": "informasi-sistem",
+      "figure": "Gambar 18",
+      "title": "Tentang Sistem",
+      "route": "/informasi-sistem",
+      "access": ["petani", "admin"],
+      "components": [
+        { "type": "paragraph", "text": "Sistem pakar ini dirancang untuk membantu petani mangga harum manis dalam mendiagnosis penyakit tanaman berdasarkan gejala yang ada. Sistem menggunakan metode inferensi Forward Chaining dan metode Naive Bayes untuk menghitung nilai probabilitas penyakit." },
+        { "type": "card", "title": "Fitur Utama:", "bullets": ["Diagnosis penyakit tanaman mangga harum manis", "Metode inferensi Forward Chaining", "Perhitungan probabilitas Naive Bayes", "Rekomendasi solusi penanganan", "Dapat diakses kapan saja dan di mana saja"] },
+        { "type": "footer", "text": "Sistem Pakar Penyakit Mangga Harum Manis\nUniversitas Muslim Indonesia | 2027" }
+      ]
+    },
+    {
+      "id": "logout-modal",
+      "figure": "Gambar 19",
+      "title": "Konfirmasi Keluar dari Sistem",
+      "trigger": "Klik menu Logout di sidebar",
+      "type": "modal",
+      "components": [
+        { "type": "icon", "name": "log-out" },
+        { "type": "heading", "text": "Keluar dari Sistem" },
+        { "type": "text", "text": "Apakah Anda yakin ingin keluar?" },
+        { "type": "buttons", "items": [{ "label": "Batal", "variant": "secondary", "action": "tutup modal" }, { "label": "Ya, Logout", "variant": "primary", "action": "destroy session lalu redirect /login" }] }
+      ]
+    }
+  ],
+
+  "flows": {
+    "systemFlowchart": {
+      "figure": "Gambar 4 (Flowchart Sistem)",
+      "steps": [
+        "Mulai",
+        "Akses website",
+        "Masuk sebagai Admin? (Tidak: alur petani, Ya: alur admin)",
+        "[Petani] Pilih gejala → Forward Chaining → Hitung probabilitas Naive Bayes → Tampilkan hasil dan saran penanganan → Selesai",
+        "[Admin] Login → Kelola data penyakit, gejala, solusi, rule base → Simpan ke database → Logout → Selesai"
+      ]
+    },
+    "petaniFlow": [
+      "Buka website → Login (atau daftar)",
+      "Dashboard → klik Konsultasi",
+      "Centang gejala → Lanjutkan",
+      "Sistem memproses (Forward Chaining + Naive Bayes)",
+      "Lihat Hasil Diagnosis",
+      "Opsional: Lihat Detail Penyakit / Solusi Penanganan / Simpan Riwayat",
+      "Riwayat Diagnosis untuk meninjau hasil lama",
+      "Logout (konfirmasi modal)"
+    ],
+    "adminFlow": [
+      "Login sebagai Admin → Dashboard",
+      "Kelola Data Penyakit / Gejala / Rule Base / Nilai Probabilitas / Solusi (tambah, ubah, hapus)",
+      "Data tersimpan di MySQL, langsung dipakai mesin diagnosis",
+      "Logout"
+    ],
+    "useCases": {
+      "figure": "Gambar 5",
+      "admin": ["Login", "Kelola Data Penyakit", "Kelola Data Gejala", "Kelola Rule Base dan Nilai Probabilitas", "Kelola Solusi Penanganan"],
+      "petani": ["Login", "Melakukan Konsultasi", "Lihat Informasi Penyakit", "Lihat Riwayat Diagnosis"],
+      "includeChain": "Melakukan Konsultasi <<include>> Pilih Gejala <<include>> Proses Diagnosis (Forward Chaining + Naive Bayes) <<include>> Lihat Hasil Diagnosis <<include>> Lihat Solusi Penanganan"
+    }
+  },
+
+  "algorithm": {
+    "name": "Forward Chaining + Naive Bayes",
+    "type": "Perhitungan langsung, tanpa training dan tanpa dataset. Pengetahuan berasal dari pakar.",
+    "formula": "P(H|X) = [P(H) * Π P(Xi|H)] / Σ_H [P(H) * Π P(Xi|H)]",
+    "config": {
+      "epsilon": { "value": 0.01, "status": "decision", "reason": "Pengganti likelihood 0 agar hasil kali tidak nol (smoothing). Boleh diubah atau diganti kebijakan 'abaikan gejala bernilai 0' seperti tertulis di Bab III, tetapi tulis eksplisit di laporan." },
+      "minSymptoms": { "value": 1, "status": "decision" },
+      "lowConfidenceThreshold": { "value": 0.5, "status": "recommended" }
+    },
+    "steps": [
+      {
+        "no": 1,
+        "name": "Terima input",
+        "detail": "S = himpunan kode gejala yang dicentang petani, mis. {G01, G02, G04}."
+      },
+      {
+        "no": 2,
+        "name": "Forward Chaining",
+        "detail": "Untuk setiap rule, jika semua gejala pada kondisi IF termasuk dalam S, maka rule 'fired' dan penyakit pada THEN menjadi kandidat. Kumpulkan himpunan kandidat C.",
+        "pseudocode": "foreach rule in rules: if all(rule.gejala in S): C.add(rule.penyakit)"
+      },
+      {
+        "no": 3,
+        "name": "Fallback bila C kosong",
+        "status": "recommended",
+        "detail": "Jika tidak ada rule cocok, jadikan semua penyakit yang punya likelihood > 0 pada minimal satu gejala di S sebagai kandidat; jika tetap kosong, tampilkan pesan 'gejala belum cukup'."
+      },
+      {
+        "no": 4,
+        "name": "Hitung skor tiap kandidat",
+        "detail": "skor(H) = P(H) * Π untuk setiap Xi di S: P(Xi|H). Jika P(Xi|H) = 0, pakai epsilon."
+      },
+      {
+        "no": 5,
+        "name": "Normalisasi",
+        "detail": "P(H|X) = skor(H) / Σ skor(semua kandidat). Persentase = P(H|X) * 100."
+      },
+      {
+        "no": 6,
+        "name": "Tentukan hasil",
+        "detail": "Ambil penyakit dengan P(H|X) tertinggi, ambil solusi dari tabel solusi, simpan ke hasil_diagnosis."
+      }
+    ],
+    "caveats": [
+      "Bila hanya satu kandidat, hasil normalisasi selalu 100%. Tampilkan juga skor mentah atau hitung ketiga penyakit sebagai kandidat agar tingkat keyakinan bermakna.",
+      "Prior sama (0,33) saling meniadakan saat normalisasi; hasil ditentukan likelihood.",
+      "Asumsi independensi gejala lemah (G01, G02, G03 saling berkaitan). Catat sebagai keterbatasan."
+    ],
+    "workedExample": {
+      "input": ["G01", "G02", "G04"],
+      "forwardChaining": "R1 (G02 AND G04), R2 (G02 AND G01), R4 (G02 AND G04 AND G01) cocok, kandidat = {P01}",
+      "ifAllThreeDiseasesCounted": {
+        "P01": "0,33 x 0,85 x 0,90 x 0,90 = 0,2272",
+        "P02": "0,33 x 0,01 x 0,01 x 0,01 = 0,00000033",
+        "P03": "0,33 x 0,01 x 0,01 x 0,01 = 0,00000033",
+        "result": "P01 ≈ 99,9997%"
+      },
+      "pseudocodePHP": "function diagnosa(array $S, array $rules, array $lik, array $prior, float $eps=0.01){ $C=[]; foreach($rules as $r){ if(!array_diff($r['gejala'],$S)) $C[$r['penyakit']]=true; } $skor=[]; foreach(array_keys($C) as $h){ $s=$prior[$h]; foreach($S as $g){ $v=$lik[$g][$h]??0; $s*=($v>0?$v:$eps);} $skor[$h]=$s; } $tot=array_sum($skor); foreach($skor as $h=>$s) $skor[$h]=$s/$tot; arsort($skor); return $skor; }"
+    }
+  },
+
+  "database": {
+    "engine": "MySQL (InnoDB, utf8mb4)",
+    "name": "db_pakar_mangga",
+    "note": "Mengikuti 13 kelas pada Class Diagram (Gambar 6). Mesin_Diagnosis adalah kelas logika (PHP), bukan tabel.",
+    "tables": [
+      {
+        "name": "akun",
+        "columns": [
+          { "name": "id_akun", "type": "INT", "pk": true, "autoIncrement": true },
+          { "name": "username", "type": "VARCHAR(50)", "unique": true, "notNull": true },
+          { "name": "password", "type": "VARCHAR(255)", "notNull": true, "note": "hash bcrypt" },
+          { "name": "peran", "type": "ENUM('admin','petani')", "notNull": true },
+          { "name": "created_at", "type": "TIMESTAMP", "default": "CURRENT_TIMESTAMP" }
+        ]
+      },
+      {
+        "name": "admin",
+        "columns": [
+          { "name": "id_admin", "type": "INT", "pk": true, "autoIncrement": true },
+          { "name": "id_akun", "type": "INT", "fk": "akun.id_akun" },
+          { "name": "nama", "type": "VARCHAR(100)" }
+        ]
+      },
+      {
+        "name": "user",
+        "columns": [
+          { "name": "id_user", "type": "INT", "pk": true, "autoIncrement": true },
+          { "name": "id_akun", "type": "INT", "fk": "akun.id_akun" },
+          { "name": "nama", "type": "VARCHAR(100)" },
+          { "name": "alamat", "type": "VARCHAR(255)" }
+        ]
+      },
+      {
+        "name": "data_penyakit",
+        "columns": [
+          { "name": "id_penyakit", "type": "INT", "pk": true, "autoIncrement": true },
+          { "name": "kode_penyakit", "type": "VARCHAR(10)", "unique": true },
+          { "name": "nama_penyakit", "type": "VARCHAR(100)" },
+          { "name": "penyebab", "type": "TEXT" },
+          { "name": "deskripsi", "type": "TEXT" },
+          { "name": "nilai_prior", "type": "DECIMAL(5,4)", "default": 0.3333 }
+        ]
+      },
+      {
+        "name": "data_gejala",
+        "columns": [
+          { "name": "id_gejala", "type": "INT", "pk": true, "autoIncrement": true },
+          { "name": "kode_gejala", "type": "VARCHAR(10)", "unique": true },
+          { "name": "nama_gejala", "type": "VARCHAR(255)" },
+          { "name": "deskripsi", "type": "TEXT" }
+        ]
+      },
+      {
+        "name": "nilai_probabilitas",
+        "columns": [
+          { "name": "id_probabilitas", "type": "INT", "pk": true, "autoIncrement": true },
+          { "name": "id_gejala", "type": "INT", "fk": "data_gejala.id_gejala" },
+          { "name": "id_penyakit", "type": "INT", "fk": "data_penyakit.id_penyakit" },
+          { "name": "nilai_probabilitas", "type": "DECIMAL(4,3)", "note": "0 sampai 1" }
+        ],
+        "unique": ["id_gejala", "id_penyakit"]
+      },
+      {
+        "name": "rule_base",
+        "columns": [
+          { "name": "id_rule", "type": "INT", "pk": true, "autoIncrement": true },
+          { "name": "kode_rule", "type": "VARCHAR(10)", "unique": true },
+          { "name": "id_penyakit", "type": "INT", "fk": "data_penyakit.id_penyakit" }
+        ]
+      },
+      {
+        "name": "detail_rule",
+        "columns": [
+          { "name": "id_detail_rule", "type": "INT", "pk": true, "autoIncrement": true },
+          { "name": "id_rule", "type": "INT", "fk": "rule_base.id_rule", "onDelete": "CASCADE" },
+          { "name": "id_gejala", "type": "INT", "fk": "data_gejala.id_gejala" }
+        ]
+      },
+      {
+        "name": "solusi",
+        "columns": [
+          { "name": "id_solusi", "type": "INT", "pk": true, "autoIncrement": true },
+          { "name": "kode_solusi", "type": "VARCHAR(10)", "unique": true },
+          { "name": "id_penyakit", "type": "INT", "fk": "data_penyakit.id_penyakit" },
+          { "name": "deskripsi_solusi", "type": "TEXT" }
+        ]
+      },
+      {
+        "name": "konsultasi",
+        "columns": [
+          { "name": "id_konsultasi", "type": "INT", "pk": true, "autoIncrement": true },
+          { "name": "id_user", "type": "INT", "fk": "user.id_user", "note": "untuk admin yang konsultasi, gunakan id_akun atau tabel terpisah (decision)" },
+          { "name": "tanggal", "type": "DATETIME", "default": "CURRENT_TIMESTAMP" }
+        ]
+      },
+      {
+        "name": "detail_konsultasi",
+        "columns": [
+          { "name": "id_detail", "type": "INT", "pk": true, "autoIncrement": true },
+          { "name": "id_konsultasi", "type": "INT", "fk": "konsultasi.id_konsultasi", "onDelete": "CASCADE" },
+          { "name": "id_gejala", "type": "INT", "fk": "data_gejala.id_gejala" }
+        ]
+      },
+      {
+        "name": "hasil_diagnosis",
+        "columns": [
+          { "name": "id_hasil", "type": "INT", "pk": true, "autoIncrement": true },
+          { "name": "id_konsultasi", "type": "INT", "fk": "konsultasi.id_konsultasi", "unique": true },
+          { "name": "id_penyakit", "type": "INT", "fk": "data_penyakit.id_penyakit" },
+          { "name": "nilai_probabilitas", "type": "DECIMAL(6,5)" },
+          { "name": "skor_detail", "type": "JSON", "status": "recommended", "note": "Menyimpan skor semua kandidat untuk transparansi" },
+          { "name": "tersimpan_riwayat", "type": "TINYINT(1)", "default": 0, "note": "Dipakai tombol 'Simpan Riwayat'" }
+        ]
+      }
+    ],
+    "relations": [
+      "akun 1—1 admin / user (pewarisan)",
+      "user 1—0..* konsultasi",
+      "konsultasi 1—1..* detail_konsultasi",
+      "konsultasi 1—1 hasil_diagnosis",
+      "data_penyakit 1—0..* hasil_diagnosis",
+      "data_penyakit 1—1 solusi",
+      "data_penyakit 1—1..* nilai_probabilitas",
+      "data_gejala 1—0..* nilai_probabilitas",
+      "rule_base 1—2..* detail_rule",
+      "data_gejala 1—0..* detail_rule",
+      "data_penyakit 1—1..* rule_base"
+    ]
+  },
+
+  "seedData": {
+    "admin": { "username": "admin", "password": "ganti_saat_deploy", "peran": "admin" },
+    "diseases": [
+      { "kode": "P01", "nama": "Antraknosa", "penyebab": "Colletotrichum gloeosporioides", "gejala": "G01–G06", "prior": 0.33 },
+      { "kode": "P02", "nama": "Embun Tepung", "penyebab": "Oidium mangiferae", "gejala": "G07–G12", "prior": 0.33 },
+      { "kode": "P03", "nama": "Embun Jelaga", "penyebab": "Capnodium mangiferae", "gejala": "G13–G18", "prior": 0.33 }
+    ],
+    "symptoms": [
+      { "kode": "G01", "nama": "Bercak/bintik hitam pada kulit buah, awalnya kecil lalu membesar" },
+      { "kode": "G02", "nama": "Bercak coklat atau hitam, sedikit cekung, pada permukaan buah" },
+      { "kode": "G03", "nama": "Bercak meluas dan menyebabkan buah busuk dan tidak layak konsumsi" },
+      { "kode": "G04", "nama": "Massa spora oranye/merah jambu (salmon) keluar dari bercak pada cuaca lembap" },
+      { "kode": "G05", "nama": "Bercak coklat kehitaman pada bunga dan daun; bunga pada malai menjadi kehitaman" },
+      { "kode": "G06", "nama": "Gejala berkembang cepat pada kelembapan tinggi dan awal musim hujan" },
+      { "kode": "G07", "nama": "Bercak putih seperti tepung pada daun muda dan malai bunga" },
+      { "kode": "G08", "nama": "Daun muda dan bunga tertutup lapisan tepung putih; daun tua bercak coklat keunguan" },
+      { "kode": "G09", "nama": "Lesi nekrotik menyebabkan daun mengeriting; buah muda dapat gugur" },
+      { "kode": "G10", "nama": "Buah tetap kecil, tidak berkembang sempurna, permukaan retak (jaringan gabus)" },
+      { "kode": "G11", "nama": "Bunga banyak yang steril dan rontok sebelum menjadi buah" },
+      { "kode": "G12", "nama": "Jaringan di bawah lapisan tepung terlihat hijau tua dan basah" },
+      { "kode": "G13", "nama": "Lapisan hitam tipis menutupi permukaan daun dan ranting" },
+      { "kode": "G14", "nama": "Lapisan hitam menebal dan meluas hingga seluruh permukaan daun tertutup" },
+      { "kode": "G15", "nama": "Ada embun madu dari hama seperti kutu putih, kutu sisik, atau wereng mangga" },
+      { "kode": "G16", "nama": "Populasi hama (kutu putih, kutu sisik, wereng) tidak terkendali di kebun" },
+      { "kode": "G17", "nama": "Lapisan hitam mengganggu fungsi daun sebagai tempat fotosintesis" },
+      { "kode": "G18", "nama": "Pertumbuhan dan metabolisme terhambat, meski daun tidak selalu langsung rontok" }
+    ],
+    "likelihoods": {
+      "format": "kode gejala: [P01, P02, P03]",
+      "G01": [0.85, 0, 0],
+      "G02": [0.90, 0, 0],
+      "G03": [0.85, 0, 0],
+      "G04": [0.90, 0, 0],
+      "G05": [0.60, 0, 0.30],
+      "G06": [0.55, 0.20, 0.15],
+      "G07": [0, 0.90, 0],
+      "G08": [0, 0.70, 0.10],
+      "G09": [0, 0.85, 0],
+      "G10": [0, 0.80, 0],
+      "G11": [0.35, 0.55, 0],
+      "G12": [0, 0.70, 0],
+      "G13": [0, 0, 0.90],
+      "G14": [0, 0, 0.85],
+      "G15": [0, 0, 0.85],
+      "G16": [0, 0, 0.80],
+      "G17": [0, 0.30, 0.60],
+      "G18": [0, 0.25, 0.70]
+    },
+    "solutions": [
+      { "kode": "S01", "penyakit": "P01", "penanganan": "Membuang dan memusnahkan bunga, buah, dan daun yang terserang; memangkas tanaman agar sirkulasi udara baik; menyemprot fungisida sesuai anjuran mulai fase pembungaan, terutama pada musim hujan; menghindari pelukaan buah saat panen." },
+      { "kode": "S02", "penyakit": "P02", "penanganan": "Memangkas dan memusnahkan bagian tanaman yang tertutup tepung; menyemprot fungisida sesuai anjuran sejak tunas dan malai muda sebelum berbunga; menjaga kebun tidak terlalu rimbun." },
+      { "kode": "S03", "penyakit": "P03", "penanganan": "Mengendalikan hama penghasil embun madu (kutu putih, kutu sisik, wereng) dan semut yang melindunginya; memangkas ranting yang terlalu rimbun; membersihkan lapisan hitam dengan semprotan air." }
+    ],
+    "rules": [
+      { "id": "R1", "if": ["G02", "G04"], "then": "P01" },
+      { "id": "R2", "if": ["G02", "G01"], "then": "P01" },
+      { "id": "R3", "if": ["G02", "G03"], "then": "P01" },
+      { "id": "R4", "if": ["G02", "G04", "G01"], "then": "P01" },
+      { "id": "R5", "if": ["G02", "G04", "G03"], "then": "P01" },
+      { "id": "R6", "if": ["G02", "G04", "G05"], "then": "P01" },
+      { "id": "R7", "if": ["G02", "G04", "G01", "G03"], "then": "P01" },
+      { "id": "R8", "if": ["G02", "G04", "G01", "G05"], "then": "P01" },
+      { "id": "R9", "if": ["G02", "G04", "G01", "G06"], "then": "P01" },
+      { "id": "R10", "if": ["G02", "G04", "G01", "G03", "G05"], "then": "P01" },
+      { "id": "R11", "if": ["G02", "G04", "G01", "G03", "G06"], "then": "P01" },
+      { "id": "R12", "if": ["G07", "G09"], "then": "P02" },
+      { "id": "R13", "if": ["G07", "G08"], "then": "P02" },
+      { "id": "R14", "if": ["G07", "G10"], "then": "P02" },
+      { "id": "R15", "if": ["G07", "G12"], "then": "P02" },
+      { "id": "R16", "if": ["G07", "G09", "G08"], "then": "P02" },
+      { "id": "R17", "if": ["G07", "G09", "G10"], "then": "P02" },
+      { "id": "R18", "if": ["G07", "G09", "G12"], "then": "P02" },
+      { "id": "R19", "if": ["G07", "G09", "G08", "G10"], "then": "P02" },
+      { "id": "R20", "if": ["G13", "G14"], "then": "P03" },
+      { "id": "R21", "if": ["G13", "G15"], "then": "P03" },
+      { "id": "R22", "if": ["G13", "G16"], "then": "P03" },
+      { "id": "R23", "if": ["G13", "G18"], "then": "P03" },
+      { "id": "R24", "if": ["G13", "G14", "G15"], "then": "P03" },
+      { "id": "R25", "if": ["G13", "G14", "G16"], "then": "P03" },
+      { "id": "R26", "if": ["G13", "G14", "G18"], "then": "P03" },
+      { "id": "R27", "if": ["G13", "G14", "G15", "G16"], "then": "P03" },
+      { "id": "R28", "if": ["G13", "G14", "G15", "G17"], "then": "P03" },
+      { "id": "R29", "if": ["G13", "G14", "G15", "G18"], "then": "P03" },
+      { "id": "R30", "if": ["G13", "G14", "G15", "G16", "G17"], "then": "P03" },
+      { "id": "R31", "if": ["G13", "G14", "G15", "G16", "G18"], "then": "P03" }
+    ]
+  },
+
+  "folderStructure": {
+    "style": "PHP native MVC sederhana (sesuaikan bila memakai framework)",
+    "tree": [
+      "pakar-mangga/",
+      "├── config/database.php",
+      "├── includes/ (header.php, sidebar.php, topbar.php, footer.php, auth.php)",
+      "├── core/MesinDiagnosis.php (forwardChaining, hitungNaiveBayes, tentukanHasil)",
+      "├── pages/",
+      "│   ├── login.php, register.php, logout.php",
+      "│   ├── dashboard.php",
+      "│   ├── penyakit/ (index, tambah, ubah, hapus)",
+      "│   ├── gejala/ (index, tambah, ubah, hapus)",
+      "│   ├── rule-base/ (index, probabilitas, tambah, ubah, hapus)",
+      "│   ├── solusi/ (index, tambah, ubah, hapus)",
+      "│   ├── konsultasi/ (index, proses, hasil)",
+      "│   ├── riwayat/ (index, detail)",
+      "│   ├── informasi-penyakit.php",
+      "│   └── informasi-sistem.php",
+      "├── assets/ (css, js, img/logo-daun.svg, img/mangga-login.jpg)",
+      "└── database/ (schema.sql, seed.sql)"
+    ]
+  },
+
+  "securityAndValidation": [
+    "Prepared statement untuk semua query (cegah SQL injection)",
+    "password_hash dan password_verify",
+    "Escape output dengan htmlspecialchars (cegah XSS)",
+    "Token CSRF pada setiap form POST",
+    "Middleware peran: halaman CRUD hanya untuk admin; petani hanya melihat riwayat miliknya",
+    "Session timeout (mis. 30 menit)",
+    "Validasi kode unik (P, G, R, S) dan rentang probabilitas 0–1"
+  ],
+
+  "testing": {
+    "blackBox": [
+      { "id": "BB01", "feature": "Login valid", "input": "username, password, peran benar", "expected": "Masuk dashboard sesuai peran" },
+      { "id": "BB02", "feature": "Login invalid", "input": "password salah", "expected": "Pesan error, tetap di halaman login" },
+      { "id": "BB03", "feature": "Tambah penyakit", "input": "form lengkap", "expected": "Data muncul di tabel" },
+      { "id": "BB04", "feature": "Tambah penyakit kode duplikat", "input": "kode P01 lagi", "expected": "Ditolak dengan pesan" },
+      { "id": "BB05", "feature": "Ubah / hapus gejala", "input": "klik ikon aksi", "expected": "Data berubah / terhapus setelah konfirmasi" },
+      { "id": "BB06", "feature": "Konsultasi tanpa gejala", "input": "klik Lanjutkan tanpa centang", "expected": "Pesan validasi" },
+      { "id": "BB07", "feature": "Konsultasi G02+G04", "input": "G02, G04", "expected": "Hasil Antraknosa" },
+      { "id": "BB08", "feature": "Konsultasi tanpa rule cocok", "input": "G04, G03", "expected": "Pesan 'gejala belum cukup' atau hasil fallback" },
+      { "id": "BB09", "feature": "Simpan riwayat", "input": "klik Simpan Riwayat", "expected": "Muncul di halaman Riwayat" },
+      { "id": "BB10", "feature": "Hak akses", "input": "petani membuka /penyakit/tambah", "expected": "Ditolak / redirect" },
+      { "id": "BB11", "feature": "Logout", "input": "klik Logout lalu Ya", "expected": "Session hancur, kembali ke login" }
+    ],
+    "accuracyTest": {
+      "status": "recommended (variabel 'Akurasi Sistem' ada di Definisi Operasional)",
+      "method": "Siapkan 20–30 skenario gejala beserta diagnosis dari pakar, jalankan di sistem, bandingkan.",
+      "formula": "Akurasi = (jumlah diagnosis sistem yang sama dengan pakar / jumlah data uji) x 100%",
+      "tools": "Confusion matrix 3x3 (P01, P02, P03)"
+    },
+    "uat": {
+      "participants": "Petani mangga Desa A'bbulosibatang",
+      "method": "Kuesioner skala Likert 1–5",
+      "aspects": ["Kemudahan penggunaan", "Kejelasan hasil diagnosis", "Kejelasan solusi penanganan", "Tampilan", "Kebermanfaatan"]
+    }
+  },
+
+  "variablesOperational": [
+    { "name": "Gejala", "scale": "Nominal" },
+    { "name": "Penyakit", "scale": "Nominal" },
+    { "name": "Basis Pengetahuan", "scale": "Nominal" },
+    { "name": "Nilai Probabilitas", "scale": "Rasio (0–1)" },
+    { "name": "Hasil Diagnosa", "scale": "Nominal" },
+    { "name": "Akurasi Sistem", "scale": "Rasio (%)" }
+  ],
+
+  "knownInconsistencies": [
+    "Dashboard mockup menulis 27 rule, Tabel Rule Base berisi 31: pakai 31.",
+    "Nama gejala mockup (Gambar 10, 14) berbeda dari Tabel 2: pakai Tabel 2.",
+    "Nilai probabilitas mockup (Gambar 12) berbeda dari Tabel 4: pakai Tabel 4.",
+    "Tabel 'Basis Pengetahuan' diberi nomor Tabel 4, lalu Rule Base Tabel 6 (nomor 5 hilang), dan ada dua Tabel 6.",
+    "Penomoran gambar di teks dan daftar gambar tidak sinkron (mis. Gambar 2/3 untuk alur penelitian).",
+    "Penulisan 'A'bbulo Sibatang' (sampul) vs 'A'bbulosibatang' (isi): seragamkan.",
+    "Persentase 87,5% pada mockup hasil hanya contoh, bukan hasil hitung."
+  ]
+}
