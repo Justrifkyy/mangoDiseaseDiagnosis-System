@@ -8,6 +8,7 @@ use App\Models\Penyakit;
 use App\Services\CloudinaryService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule as ValidationRule;
 use Throwable;
 
@@ -104,7 +105,9 @@ class GejalaController extends Controller
         if ($request->hasFile('gambar')) {
             try {
                 $newUrl = $this->uploadImage($request->file('gambar'), $validated['kode_gejala']);
-                $this->deleteOldImage($gejala->gambar);
+                if ($gejala->gambar && $gejala->gambar !== $newUrl) {
+                    $this->deleteOldImage($gejala->gambar);
+                }
                 $data['gambar'] = $newUrl;
             } catch (Throwable $e) {
                 return back()->withInput()->with('error', $e->getMessage());
@@ -127,10 +130,11 @@ class GejalaController extends Controller
     private function uploadImage($file, string $kodeGejala): string
     {
         $safeCode = preg_replace('/[^A-Za-z0-9_-]/', '', $kodeGejala) ?: 'gejala';
+        $uniqueSuffix = time() . '_' . Str::lower(Str::random(6));
 
         // Prioritaskan Cloudinary apabila sudah terkonfigurasi
         if ($this->cloudinary->isConfigured()) {
-            $result = $this->cloudinary->upload($file, $safeCode . '_' . time());
+            $result = $this->cloudinary->upload($file, $safeCode . '_' . $uniqueSuffix);
             return $result['url'];
         }
 
@@ -141,7 +145,7 @@ class GejalaController extends Controller
         }
 
         $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-        $filename = $safeCode . '_' . time() . '.' . $ext;
+        $filename = $safeCode . '_' . $uniqueSuffix . '.' . $ext;
         $file->move($dir, $filename);
 
         return 'images/gejala/' . $filename;

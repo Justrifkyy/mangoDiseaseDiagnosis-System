@@ -45,7 +45,7 @@ class RuleController extends Controller
             'kode_rule'   => ['required', 'string', 'max:10', 'unique:rule_base,kode_rule'],
             'id_penyakit' => ['required', 'exists:data_penyakit,id_penyakit'],
             'gejala'      => ['required', 'array', 'min:2'],
-            'gejala.*'    => ['integer', 'exists:data_gejala,id_gejala'],
+            'gejala.*'    => ['integer', 'distinct', 'exists:data_gejala,id_gejala'],
         ], [
             'kode_rule.required'   => 'Kode rule wajib diisi.',
             'kode_rule.unique'     => 'Kode rule sudah terdaftar.',
@@ -77,7 +77,7 @@ class RuleController extends Controller
             ],
             'id_penyakit' => ['required', 'exists:data_penyakit,id_penyakit'],
             'gejala'      => ['required', 'array', 'min:2'],
-            'gejala.*'    => ['integer', 'exists:data_gejala,id_gejala'],
+            'gejala.*'    => ['integer', 'distinct', 'exists:data_gejala,id_gejala'],
         ], [
             'kode_rule.required'   => 'Kode rule wajib diisi.',
             'kode_rule.unique'     => 'Kode rule sudah digunakan.',

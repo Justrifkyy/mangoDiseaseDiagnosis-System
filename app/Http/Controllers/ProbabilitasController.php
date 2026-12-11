@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Gejala;
 use App\Models\NilaiProbabilitas;
+use App\Models\Penyakit;
 use Illuminate\Http\Request;
 
 class ProbabilitasController extends Controller
@@ -14,7 +15,7 @@ class ProbabilitasController extends Controller
     public function update(Request $request, Gejala $gejala)
     {
         $validated = $request->validate([
-            'probabilitas'   => ['required', 'array'],
+            'probabilitas'   => ['required', 'array', 'min:1'],
             'probabilitas.*' => ['required', 'numeric', 'min:0', 'max:1'],
         ], [
             'probabilitas.required'   => 'Data probabilitas wajib diisi.',
@@ -23,11 +24,18 @@ class ProbabilitasController extends Controller
             'probabilitas.*.max'      => 'Nilai probabilitas maksimal 1.',
         ]);
 
+        $validPenyakitIds = Penyakit::pluck('id_penyakit')->map(fn ($id) => (int) $id)->all();
+
         foreach ($validated['probabilitas'] as $idPenyakit => $nilai) {
+            $penyakitId = (int) $idPenyakit;
+            if (!in_array($penyakitId, $validPenyakitIds, true)) {
+                continue;
+            }
+
             NilaiProbabilitas::updateOrCreate(
                 [
                     'id_gejala'   => $gejala->id_gejala,
-                    'id_penyakit' => (int) $idPenyakit,
+                    'id_penyakit' => $penyakitId,
                 ],
                 [
                     'nilai_probabilitas' => (float) $nilai,
