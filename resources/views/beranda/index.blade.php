@@ -65,7 +65,7 @@
 
 <!-- 1. CENTERED ORGANIC HERO + FANNED PHOTO RIBBON -->
 <section class="creative-hero-center">
-    <h1 class="creative-hero-h1">Sistem Pakar Diagnosis Penyakit <em>Mangga Harum Manis<svg class="editorial-underline" viewBox="0 0 260 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C55 2 145 2 257 8" stroke="#E8981A" stroke-width="4" stroke-linecap="round"/></svg></em></h1>
+    <h1 class="creative-hero-h1"><span class="hero-line-1">Sistem Pakar Diagnosis Penyakit</span> <br><em>Mangga Harum Manis<svg class="editorial-underline" viewBox="0 0 260 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C55 2 145 2 257 8" stroke="#E8981A" stroke-width="4" stroke-linecap="round"/></svg></em></h1>
 
     <p class="creative-hero-sub">
         Cukup amati kebun, cocokkan foto gejala, dan jawab pertanyaan singkat secara interaktif. Sistem menelusuri <strong>{{ $stats['total_rule'] }} aturan Forward Chaining</strong> serta menghitung tingkat keyakinan <strong>Naive Bayes</strong> secara instan.
