@@ -19,15 +19,7 @@
             <span>Desa A'bbulosibatang, Kab. Maros &bull; Gratis Tanpa Login</span>
         </div>
 
-        <h1 class="editorial-h1">
-            Sistem Pakar Diagnosis Penyakit
-            <em>
-                Mangga Harum Manis
-                <svg class="editorial-underline" viewBox="0 0 260 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M3 9C55 2 145 2 257 8" stroke="#E8981A" stroke-width="4" stroke-linecap="round"/>
-                </svg>
-            </em>
-        </h1>
+        <h1 class="editorial-h1">Sistem Pakar Diagnosis Penyakit <em>Mangga Harum Manis<svg class="editorial-underline" viewBox="0 0 260 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C55 2 145 2 257 8" stroke="#E8981A" stroke-width="4" stroke-linecap="round"/></svg></em></h1>
 
         <p class="editorial-lead">
             Kenali penyakit tanaman mangga langsung dari kebun hanya lewat ponsel. Cocokkan gejala dengan foto lapangan, sistem akan menelusuri <strong>{{ $stats['total_rule'] }} aturan pakar (Forward Chaining)</strong> dan menghitung tingkat keyakinan menggunakan <strong>Naive Bayes</strong>.
