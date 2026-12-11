@@ -101,16 +101,6 @@
             @endforeach
         </div>
     @endif
-
-    <div style="display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:18px;font-size:13px;font-weight:700;color:var(--ink-500);">
-        <span><strong style="color:var(--ink-950);">{{ $stats['total_penyakit'] }}</strong> Penyakit Utama</span>
-        <span>&bull;</span>
-        <span><strong style="color:var(--ink-950);">{{ $stats['total_gejala'] }}</strong> Foto Gejala HD</span>
-        <span>&bull;</span>
-        <span><strong style="color:var(--ink-950);">{{ $stats['total_rule'] }}</strong> Rule Base Pakar</span>
-        <span>&bull;</span>
-        <span><strong style="color:var(--ink-950);">{{ $stats['total_solusi'] }}</strong> Solusi Pengendalian</span>
-    </div>
 </section>
 
 <!-- 2. FULL-BLEED ORGANIC WAVE BAND: INTERACTIVE MANGO TREE EXPLORER -->
