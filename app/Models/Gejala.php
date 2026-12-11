@@ -15,7 +15,27 @@ class Gejala extends Model
         'kode_gejala',
         'nama_gejala',
         'deskripsi',
+        'gambar',
     ];
+
+    public function getGambarUrlAttribute(): ?string
+    {
+        if (!$this->gambar) {
+            return null;
+        }
+
+        // Jika tersimpan sebagai URL Cloudinary / eksternal
+        if (str_starts_with($this->gambar, 'http://') || str_starts_with($this->gambar, 'https://')) {
+            return $this->gambar;
+        }
+
+        // Fallback file lokal
+        if (!file_exists(public_path($this->gambar))) {
+            return null;
+        }
+
+        return asset($this->gambar);
+    }
 
     public function nilaiProbabilitas(): HasMany
     {

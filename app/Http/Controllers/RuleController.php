@@ -20,7 +20,7 @@ class RuleController extends Controller
 
         // Tab 1: Rule Base (10 per halaman)
         $rules = Rule::with(['penyakit', 'gejalas'])
-            ->orderByRaw('CAST(SUBSTRING(kode_rule, 2) AS UNSIGNED) ASC, kode_rule ASC')
+            ->orderByRaw('LENGTH(kode_rule) ASC, kode_rule ASC')
             ->paginate(10, ['*'], 'rule_page')
             ->withQueryString();
 

@@ -13,6 +13,7 @@ return new class extends Migration
             $table->string('kode_gejala', 10)->unique();
             $table->string('nama_gejala', 255);
             $table->text('deskripsi')->nullable();
+            $table->string('gambar', 255)->nullable();
             $table->timestamps();
         });
     }

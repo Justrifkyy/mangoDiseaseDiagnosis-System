@@ -15,6 +15,8 @@ class Konsultasi extends Model
 
     protected $fillable = [
         'id_user',
+        'nama_pengunjung',
+        'alamat_pengunjung',
         'tanggal',
     ];
 
@@ -44,5 +46,14 @@ class Konsultasi extends Model
     public function hasilDiagnosis(): HasOne
     {
         return $this->hasOne(HasilDiagnosis::class, 'id_konsultasi', 'id_konsultasi');
+    }
+
+    public function getNamaPesertaAttribute(): string
+    {
+        if ($this->user) {
+            return $this->user->name;
+        }
+
+        return $this->nama_pengunjung ?: 'Petani / Pengunjung';
     }
 }

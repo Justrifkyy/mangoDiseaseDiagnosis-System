@@ -14,26 +14,15 @@ class PakarSeeder extends Seeder
         $seed = json_decode(file_get_contents($path), true)['seedData'];
         $now = now();
 
-        // Admin & contoh akun petani
+        // Akun Admin (hanya admin yang memerlukan login untuk mengelola basis pengetahuan)
         DB::table('users')->insert([
-            [
-                'name'       => 'Administrator',
-                'username'   => 'admin',
-                'password'   => Hash::make('admin123'),
-                'peran'      => 'admin',
-                'alamat'     => 'Desa A\'bbulosibatang, Kabupaten Maros',
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
-            [
-                'name'       => 'Petani Mangga',
-                'username'   => 'petani',
-                'password'   => Hash::make('petani123'),
-                'peran'      => 'petani',
-                'alamat'     => 'Desa A\'bbulosibatang, Kabupaten Maros',
-                'created_at' => $now,
-                'updated_at' => $now,
-            ],
+            'name'       => 'Administrator',
+            'username'   => 'admin',
+            'password'   => Hash::make('admin123'),
+            'peran'      => 'admin',
+            'alamat'     => "Desa A'bbulosibatang, Kabupaten Maros",
+            'created_at' => $now,
+            'updated_at' => $now,
         ]);
 
         // Penyakit
@@ -50,13 +39,14 @@ class PakarSeeder extends Seeder
             ]);
         }
 
-        // Gejala
+        // Gejala (+ path gambar)
         $gejalaId = [];
         foreach ($seed['symptoms'] as $g) {
             $gejalaId[$g['kode']] = DB::table('data_gejala')->insertGetId([
                 'kode_gejala' => $g['kode'],
                 'nama_gejala' => $g['nama'],
                 'deskripsi'   => $g['nama'],
+                'gambar'      => $g['gambar'] ?? ('images/gejala/' . $g['kode'] . '.jpg'),
                 'created_at'  => $now,
                 'updated_at'  => $now,
             ]);
@@ -66,7 +56,7 @@ class PakarSeeder extends Seeder
         $urutan = ['P01', 'P02', 'P03'];
         foreach ($seed['likelihoods'] as $kodeGejala => $nilai) {
             if (!is_array($nilai)) {
-                continue; // lewati kunci "format"
+                continue;
             }
             foreach ($urutan as $i => $kodePenyakit) {
                 DB::table('nilai_probabilitas')->insert([
@@ -90,7 +80,7 @@ class PakarSeeder extends Seeder
             ]);
         }
 
-        // Rule base + detail
+        // Rule base + detail (85 rule)
         foreach ($seed['rules'] as $r) {
             $idRule = DB::table('rule_base')->insertGetId([
                 'kode_rule'   => $r['id'],

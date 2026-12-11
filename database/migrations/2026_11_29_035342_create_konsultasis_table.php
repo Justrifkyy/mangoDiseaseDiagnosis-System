@@ -10,7 +10,9 @@ return new class extends Migration
     {
         Schema::create('konsultasi', function (Blueprint $table) {
             $table->id('id_konsultasi');
-            $table->foreignId('id_user')->constrained('users', 'id')->cascadeOnDelete();
+            $table->foreignId('id_user')->nullable()->constrained('users', 'id')->nullOnDelete();
+            $table->string('nama_pengunjung', 100)->nullable();
+            $table->string('alamat_pengunjung', 255)->nullable();
             $table->dateTime('tanggal')->useCurrent();
             $table->timestamps();
         });
