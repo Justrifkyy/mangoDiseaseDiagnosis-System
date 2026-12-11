@@ -30,13 +30,7 @@
         <div>
             <span class="badge badge-emerald" style="margin-bottom:8px;">Diagnosis Mandiri &bull; Tanpa Login</span>
             <h1 class="page-title">Analisis Penyakit Mangga</h1>
-            <p class="page-subtitle">Jawab pertanyaan gejala satu per satu sambil mencocokkan foto asli lapangan, atau beralih ke daftar cepat.</p>
-        </div>
-
-        <!-- Mode Switcher: Guided Interactive Quiz vs Quick Checklist -->
-        <div class="mode-switch-bar" role="tablist" aria-label="Pilih mode tampilan">
-            <button type="button" class="mode-switch-btn active" id="btnModeQuiz">Tanya Jawab Interaktif</button>
-            <button type="button" class="mode-switch-btn" id="btnModeList">Daftar Cepat</button>
+            <p class="page-subtitle">Pilih mode <strong>Carousel (satu per satu)</strong> atau <strong>Tampilkan Semua Pertanyaan</strong> langsung memanjang ke bawah sesuai kenyamanan Anda.</p>
         </div>
     </div>
 
@@ -89,6 +83,38 @@
             </div>
         </div>
 
+        <!-- Toolbar Pilihan 2 Mode Pertanyaan (Sangat Jelas & Menonjol) -->
+        <div class="dual-mode-toolbar">
+            <div class="mode-pill-group" role="tablist" aria-label="Pilih mode tampilan pertanyaan">
+                <button type="button" class="mode-pill-btn active" id="btnModeQuiz" role="tab" aria-selected="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="14" x="3" y="5" rx="3"></rect>
+                        <path d="m14 9 3 3-3 3"></path>
+                        <path d="M7 12h10"></path>
+                    </svg>
+                    Mode Carousel (Next–Next)
+                </button>
+                <button type="button" class="mode-pill-btn" id="btnModeList" role="tab" aria-selected="false">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                    Tampilkan Semua Pertanyaan ({{ $gejalas->count() }})
+                </button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;">
+                <span class="badge badge-emerald" id="selectedCounter">0 gejala dipilih</span>
+                <button type="button" class="btn btn-outline btn-sm" id="btnResetGejala" style="display:none;">
+                    Reset
+                </button>
+            </div>
+        </div>
+
         <!-- Client-side validation alert -->
         <div id="clientValidationAlert" class="alert alert-danger" style="display:none;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;">
@@ -100,7 +126,7 @@
         </div>
 
         <!-- ================================================================
-             MODE 1: GUIDED TYPEFORM-STYLE INTERACTIVE QUIZ DECK (Default!)
+             MODE 1: MODE CAROUSEL (SATU PER SATU / NEXT–NEXT)
              ================================================================ -->
         <div id="quizDeckContainer" class="quiz-deck-shell">
             <div class="quiz-progress-strip">
@@ -108,7 +134,9 @@
                     <span class="badge badge-dark" id="quizStepBadge">Pertanyaan 1 / {{ $gejalas->count() }}</span>
                     <span class="badge badge-emerald" id="quizSelectedBadge">0 gejala dipilih</span>
                 </div>
-                <span class="text-xs text-muted">Klik foto untuk memperbesar</span>
+                <button type="button" class="btn btn-outline btn-sm" id="btnQuickSwitchToAll">
+                    Lihat Semua ke Bawah &darr;
+                </button>
             </div>
 
             <!-- Interactive Progress Bar -->
@@ -162,7 +190,7 @@
                     <div class="quiz-nav-footer">
                         <div style="display:flex;gap:8px;">
                             <button type="button" class="btn btn-secondary btn-sm" id="btnQuizPrev">&larr; Sebelumnya</button>
-                            <button type="button" class="btn btn-outline btn-sm" id="btnQuizNext">Lewati &rarr;</button>
+                            <button type="button" class="btn btn-outline btn-sm" id="btnQuizNext">Berikutnya &rarr;</button>
                         </div>
                         <button type="submit" class="btn btn-primary btn-sm" id="btnQuizFinish">
                             Selesai &amp; Lihat Hasil &rarr;
@@ -173,20 +201,17 @@
         </div>
 
         <!-- ================================================================
-             MODE 2: QUICK CHECKLIST MODE (Semua 18 Gejala & Real Inputs!)
+             MODE 2: TAMPILKAN SEMUA PERTANYAAN (PANJANG KE BAWAH)
              ================================================================ -->
         <div id="quickListContainer" style="display:none;">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
                 <div>
-                    <h2 class="section-title" style="margin-bottom:2px;">Daftar Lengkap Gejala Tanaman</h2>
-                    <p class="text-xs text-muted">Klik kartu gejala untuk menandai <strong>Ya, Dialami</strong>, atau klik <strong>foto</strong> untuk zoom.</p>
+                    <h2 class="section-title" style="margin-bottom:2px;">Semua Pertanyaan Gejala ({{ $gejalas->count() }} Pertanyaan)</h2>
+                    <p class="text-xs text-muted">Pilih <strong>Ya</strong> atau <strong>Tidak</strong> di setiap pertanyaan. Klik foto untuk memperbesar.</p>
                 </div>
-                <div style="display:flex;align-items:center;gap:8px;">
-                    <span class="badge badge-emerald" id="selectedCounter">0 gejala dipilih</span>
-                    <button type="button" class="btn btn-outline btn-sm" id="btnResetGejala" style="display:none;">
-                        Reset
-                    </button>
-                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btnQuickSwitchToCarousel">
+                    &larr; Kembali ke Mode Carousel
+                </button>
             </div>
 
             <!-- Filter Kategori Bagian Tanaman -->
@@ -216,27 +241,30 @@
                 </div>
             </div>
 
-            <!-- Question Cards List (Real Checkboxes) -->
+            <!-- Semua 18 Pertanyaan Panjang ke Bawah (Sinkron 100% dengan Mode Carousel!) -->
             <div class="symptom-list" id="symptomList">
                 @foreach ($gejalas as $idx => $g)
                     @php
                         $itemMeta = $gejalaPayload[$idx];
                         $isChecked = in_array($g->id_gejala, old('gejala', []));
                     @endphp
-                    <label
-                        class="question-card {{ $isChecked ? 'checked' : '' }}"
+                    <div
+                        class="all-question-card {{ $isChecked ? 'answered-yes' : '' }}"
                         data-search="{{ strtolower($g->kode_gejala . ' ' . $g->nama_gejala) }}"
                         data-cats="{{ implode(',', $itemMeta['cats']) }}"
+                        data-card-idx="{{ $idx }}"
                     >
+                        <input
+                            type="checkbox"
+                            name="gejala[]"
+                            value="{{ $g->id_gejala }}"
+                            class="gejala-checkbox"
+                            data-idx="{{ $idx }}"
+                            style="display:none;"
+                            {{ $isChecked ? 'checked' : '' }}
+                        >
+
                         <div class="question-left">
-                            <input
-                                type="checkbox"
-                                name="gejala[]"
-                                value="{{ $g->id_gejala }}"
-                                class="gejala-checkbox"
-                                data-idx="{{ $idx }}"
-                                {{ $isChecked ? 'checked' : '' }}
-                            >
                             @if ($g->gambar_url)
                                 <div
                                     class="thumb-zoom-wrap"
@@ -259,20 +287,37 @@
                                     </span>
                                 </div>
                             @endif
+
                             <div style="min-width:0;">
-                                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+                                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
                                     <span class="badge badge-dark" style="font-size:11px;padding:2px 8px;">{{ $g->kode_gejala }}</span>
-                                    <span class="text-xs text-muted">Pertanyaan {{ $idx + 1 }}</span>
+                                    <span class="text-xs text-muted">Pertanyaan {{ $idx + 1 }} dari {{ $gejalas->count() }}</span>
                                 </div>
-                                <div style="font-weight:600;color:#14211B;line-height:1.45;">
-                                    Apakah terdapat gejala: {{ $g->nama_gejala }}?
+                                <div style="font-weight:600;color:#14211B;line-height:1.5;">
+                                    Apakah pada tanaman terlihat gejala: {{ $g->nama_gejala }}?
                                 </div>
                             </div>
                         </div>
-                        <span class="question-status-pill">
-                            {{ $isChecked ? '✓ Ya, Dialami' : 'Tidak' }}
-                        </span>
-                    </label>
+
+                        <div class="all-q-actions">
+                            <button
+                                type="button"
+                                class="btn-choice-sm yes {{ $isChecked ? 'active' : '' }}"
+                                data-set-answer="yes"
+                                data-target-idx="{{ $idx }}"
+                            >
+                                &#10003; Ya
+                            </button>
+                            <button
+                                type="button"
+                                class="btn-choice-sm no {{ !$isChecked ? 'active' : '' }}"
+                                data-set-answer="no"
+                                data-target-idx="{{ $idx }}"
+                            >
+                                &times; Tidak
+                            </button>
+                        </div>
+                    </div>
                 @endforeach
             </div>
 
@@ -330,13 +375,16 @@
 
         const btnModeQuiz = document.getElementById('btnModeQuiz');
         const btnModeList = document.getElementById('btnModeList');
+        const btnQuickSwitchToAll = document.getElementById('btnQuickSwitchToAll');
+        const btnQuickSwitchToCarousel = document.getElementById('btnQuickSwitchToCarousel');
         const quizDeckContainer = document.getElementById('quizDeckContainer');
         const quickListContainer = document.getElementById('quickListContainer');
 
         const checkboxes = Array.from(document.querySelectorAll('.gejala-checkbox'));
-        const items = Array.from(document.querySelectorAll('#symptomList .question-card'));
+        const allCards = Array.from(document.querySelectorAll('#symptomList .all-question-card'));
         const catButtons = Array.from(document.querySelectorAll('#categoryFilterTabs .pill-tab'));
         const dotButtons = Array.from(document.querySelectorAll('#quizDotsBar .quiz-dot-btn'));
+        const answerBtns = Array.from(document.querySelectorAll('[data-set-answer]'));
 
         const searchInput = document.getElementById('searchGejala');
         const counterEl = document.getElementById('selectedCounter');
@@ -352,7 +400,7 @@
         const floatingResetBtn = document.getElementById('floatingResetBtn');
         const floatingSubmitBtn = document.getElementById('floatingSubmitBtn');
 
-        // Quiz Deck Elements
+        // Carousel Elements
         const quizStepBadge = document.getElementById('quizStepBadge');
         const quizSelectedBadge = document.getElementById('quizSelectedBadge');
         const quizProgressFill = document.getElementById('quizProgressFill');
@@ -373,14 +421,24 @@
                 quizDeckContainer.style.display = 'none';
                 quickListContainer.style.display = 'block';
                 btnModeQuiz.classList.remove('active');
+                btnModeQuiz.setAttribute('aria-selected', 'false');
                 btnModeList.classList.add('active');
+                btnModeList.setAttribute('aria-selected', 'true');
             } else {
                 quizDeckContainer.style.display = 'block';
                 quickListContainer.style.display = 'none';
                 btnModeList.classList.remove('active');
+                btnModeList.setAttribute('aria-selected', 'false');
                 btnModeQuiz.classList.add('active');
+                btnModeQuiz.setAttribute('aria-selected', 'true');
                 renderQuizSlide();
             }
+        }
+
+        function setAnswer(idx, isYes) {
+            if (!checkboxes[idx]) return;
+            checkboxes[idx].checked = isYes;
+            syncAllUI();
         }
 
         function renderQuizSlide() {
@@ -405,7 +463,7 @@
             btnQuizYes.classList.toggle('selected', isYes);
             btnQuizNo.classList.toggle('selected', !isYes);
             btnQuizPrev.disabled = currentIdx === 0;
-            btnQuizNext.textContent = currentIdx === gejalaData.length - 1 ? 'Ulang ke Awal' : 'Lewati →';
+            btnQuizNext.textContent = currentIdx === gejalaData.length - 1 ? 'Ulang ke Awal' : 'Berikutnya →';
 
             dotButtons.forEach(function (dot, i) {
                 dot.classList.toggle('current', i === currentIdx);
@@ -417,6 +475,43 @@
             }
         }
 
+        function syncAllUI() {
+            let count = 0;
+
+            checkboxes.forEach(function (cb, i) {
+                const isYes = cb.checked;
+                if (isYes) count++;
+
+                const card = allCards[i];
+                if (card) {
+                    card.classList.toggle('answered-yes', isYes);
+                    const yesBtn = card.querySelector('[data-set-answer="yes"]');
+                    const noBtn = card.querySelector('[data-set-answer="no"]');
+                    if (yesBtn) yesBtn.classList.toggle('active', isYes);
+                    if (noBtn) noBtn.classList.toggle('active', !isYes);
+                }
+
+                if (dotButtons[i]) {
+                    dotButtons[i].classList.toggle('answered-yes', isYes);
+                }
+            });
+
+            counterEl.textContent = count + ' gejala dipilih';
+            quizSelectedBadge.textContent = count + ' gejala dipilih';
+            resetBtn.style.display = count > 0 ? 'inline-flex' : 'none';
+
+            if (floatingBar) {
+                floatingCircle.textContent = count;
+                floatingText.textContent = count + ' gejala dipilih';
+                floatingBar.classList.toggle('visible', count > 0);
+            }
+
+            if (count > 0) {
+                clientAlert.style.display = 'none';
+            }
+        }
+
+        // Mode 1: Carousel actions
         quizPhotoFrame.addEventListener('click', function (ev) {
             const g = gejalaData[currentIdx];
             if (g && g.url) {
@@ -425,24 +520,14 @@
         });
 
         btnQuizYes.addEventListener('click', function () {
-            if (checkboxes[currentIdx]) {
-                checkboxes[currentIdx].checked = true;
-            }
-            updateCounter();
-            if (currentIdx < gejalaData.length - 1) {
-                currentIdx++;
-            }
+            setAnswer(currentIdx, true);
+            if (currentIdx < gejalaData.length - 1) currentIdx++;
             renderQuizSlide();
         });
 
         btnQuizNo.addEventListener('click', function () {
-            if (checkboxes[currentIdx]) {
-                checkboxes[currentIdx].checked = false;
-            }
-            updateCounter();
-            if (currentIdx < gejalaData.length - 1) {
-                currentIdx++;
-            }
+            setAnswer(currentIdx, false);
+            if (currentIdx < gejalaData.length - 1) currentIdx++;
             renderQuizSlide();
         });
 
@@ -465,70 +550,39 @@
             });
         });
 
+        // Mode 2: All-questions Ya / Tidak buttons
+        answerBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const idx = Number(btn.getAttribute('data-target-idx'));
+                const isYes = btn.getAttribute('data-set-answer') === 'yes';
+                setAnswer(idx, isYes);
+            });
+        });
+
+        // Mode Switching
         btnModeQuiz.addEventListener('click', () => switchMode('quiz'));
         btnModeList.addEventListener('click', () => switchMode('list'));
+        if (btnQuickSwitchToAll) btnQuickSwitchToAll.addEventListener('click', () => switchMode('list'));
+        if (btnQuickSwitchToCarousel) btnQuickSwitchToCarousel.addEventListener('click', () => switchMode('quiz'));
 
+        // Category + Search filtering (Mode 2)
         function applyFilters() {
             const q = searchInput.value.trim().toLowerCase();
             let visibleCount = 0;
 
-            items.forEach(function (item) {
-                const hay = item.getAttribute('data-search') || '';
-                const cats = (item.getAttribute('data-cats') || '').split(',');
+            allCards.forEach(function (card) {
+                const hay = card.getAttribute('data-search') || '';
+                const cats = (card.getAttribute('data-cats') || '').split(',');
                 const matchSearch = !q || hay.includes(q);
                 const matchCat = activeCategory === 'all' || cats.includes(activeCategory);
 
                 const show = matchSearch && matchCat;
-                item.style.display = show ? 'flex' : 'none';
+                card.style.display = show ? 'flex' : 'none';
                 if (show) visibleCount++;
             });
 
             emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
         }
-
-        function updateCounter() {
-            let count = 0;
-            checkboxes.forEach(function (cb, i) {
-                const parent = cb.closest('.question-card');
-                const pill = parent.querySelector('.question-status-pill');
-                if (cb.checked) {
-                    count++;
-                    parent.classList.add('checked');
-                    if (pill) pill.textContent = '✓ Ya, Dialami';
-                } else {
-                    parent.classList.remove('checked');
-                    if (pill) pill.textContent = 'Tidak';
-                }
-                if (dotButtons[i]) {
-                    dotButtons[i].classList.toggle('answered-yes', cb.checked);
-                }
-            });
-
-            counterEl.textContent = count + ' gejala dipilih';
-            quizSelectedBadge.textContent = count + ' gejala dipilih';
-            resetBtn.style.display = count > 0 ? 'inline-flex' : 'none';
-
-            if (floatingBar) {
-                floatingCircle.textContent = count;
-                floatingText.textContent = count + ' gejala dipilih';
-                floatingBar.classList.toggle('visible', count > 0);
-            }
-
-            if (count > 0) {
-                clientAlert.style.display = 'none';
-            }
-        }
-
-        function resetAll() {
-            checkboxes.forEach(cb => { cb.checked = false; });
-            updateCounter();
-            renderQuizSlide();
-        }
-
-        checkboxes.forEach(cb => cb.addEventListener('change', function () {
-            updateCounter();
-            renderQuizSlide();
-        }));
 
         catButtons.forEach(function (btn) {
             btn.addEventListener('click', function () {
@@ -540,6 +594,13 @@
         });
 
         searchInput.addEventListener('input', applyFilters);
+
+        function resetAll() {
+            checkboxes.forEach(cb => { cb.checked = false; });
+            syncAllUI();
+            renderQuizSlide();
+        }
+
         resetBtn.addEventListener('click', resetAll);
         if (floatingResetBtn) floatingResetBtn.addEventListener('click', resetAll);
         if (floatingSubmitBtn) {
@@ -559,7 +620,7 @@
             loadingOverlay.classList.add('open');
         });
 
-        // Jika datang dari hotspot Pohon Mangga (?bagian=buah/daun/bunga/lingkungan), buka langsung Daftar Cepat terfilter
+        // Jika datang dari hotspot Pohon Mangga (?bagian=buah/daun/bunga/lingkungan), buka langsung mode Semua Pertanyaan terfilter
         if (initialBagian && initialBagian !== 'all') {
             const matchBtn = catButtons.find(b => b.getAttribute('data-cat') === initialBagian);
             if (matchBtn) {
@@ -570,7 +631,7 @@
             renderQuizSlide();
         }
 
-        updateCounter();
+        syncAllUI();
     });
 </script>
 @endpush
