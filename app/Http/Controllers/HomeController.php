@@ -16,14 +16,16 @@ class HomeController extends Controller
             $q->where('nilai_probabilitas', '>', 0)->with('gejala');
         }])->orderBy('kode_penyakit')->get();
 
+        $gejalas = Gejala::orderBy('kode_gejala')->get();
+
         $stats = [
             'total_penyakit'   => Penyakit::count(),
-            'total_gejala'     => Gejala::count(),
+            'total_gejala'     => $gejalas->count(),
             'total_rule'       => Rule::count(),
             'total_solusi'     => Solusi::count(),
             'total_konsultasi' => Konsultasi::count(),
         ];
 
-        return view('beranda.index', compact('penyakits', 'stats'));
+        return view('beranda.index', compact('penyakits', 'gejalas', 'stats'));
     }
 }

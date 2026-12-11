@@ -8,7 +8,7 @@
         <div>
             <span class="badge badge-emerald" style="margin-bottom:8px;">Ensiklopedia Penyakit</span>
             <h1 class="page-title">Informasi Penyakit Mangga</h1>
-            <p class="page-subtitle">Pelajari penyebab, gejala klinis beserta foto lapangan, dan panduan pengendalian setiap penyakit mangga harum manis</p>
+            <p class="page-subtitle">Eksplorasi karakteristik penyakit, galeri filmstrip foto gejala asli lapangan, dan panduan pengendaliannya</p>
         </div>
 
         <a href="{{ route('konsultasi.index') }}" class="btn btn-primary">
@@ -26,7 +26,6 @@
                     href="{{ route('informasi.penyakit', ['id' => $p->id_penyakit]) }}"
                     class="pill-tab {{ (int) $activeId === (int) $p->id_penyakit ? 'active' : '' }}"
                     role="tab"
-                    aria-selected="{{ (int) $activeId === (int) $p->id_penyakit ? 'true' : 'false' }}"
                 >
                     <span>{{ $p->kode_penyakit }}</span>
                     <span>&bull;</span>
@@ -48,140 +47,134 @@
                     ->first(fn ($np) => $np->gejala && $np->gejala->gambar_url)?->gejala?->gambar_url;
             @endphp
 
-            <div class="card" style="padding: 26px;">
-                <!-- Header Penyakit -->
-                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #EFF3F1;">
-                    <div style="display:flex;align-items:center;gap:14px;">
-                        @if ($coverPhoto)
-                            <div
-                                class="thumb-zoom-wrap"
-                                style="width:68px;height:68px;border-radius:14px;"
-                                onclick="openImageLightbox('{{ $coverPhoto }}', {{ Js::from($selected->nama_penyakit . ' (' . $selected->penyebab . ')') }}, event)"
-                            >
-                                <img src="{{ $coverPhoto }}" alt="{{ $selected->nama_penyakit }}" class="gejala-thumb" loading="lazy">
-                            </div>
-                        @else
-                            <div class="info-banner-icon" style="width:56px;height:56px;">
-                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-                                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
-                                </svg>
-                            </div>
-                        @endif
+            <!-- Organic Feature Header Banner -->
+            <div class="result-hero-editorial" style="margin-bottom:28px;">
+                <div class="cta-organic-glow" aria-hidden="true"></div>
+                <div class="result-hero-main" style="position:relative;z-index:2;">
+                    @if ($coverPhoto)
+                        <div
+                            class="result-photo-arch"
+                            style="cursor:zoom-in;"
+                            onclick="openImageLightbox('{{ $coverPhoto }}', {{ Js::from($selected->nama_penyakit . ' (' . $selected->penyebab . ')') }}, event)"
+                        >
+                            <img src="{{ $coverPhoto }}" alt="{{ $selected->nama_penyakit }}" loading="lazy">
+                        </div>
+                    @endif
+                    <div>
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <span class="badge" style="background:rgba(246,185,59,0.22);color:#F6B93B;">{{ $selected->kode_penyakit }}</span>
+                            <span class="badge" style="background:rgba(255,255,255,0.14);color:#D1DDD6;">{{ $sortedGejalas->count() }} Gejala Terkait</span>
+                        </div>
+                        <h2 class="result-disease-name">{{ $selected->nama_penyakit }}</h2>
+                        <div class="scientific-name" style="color:#86EFAC;font-size:15px;">
+                            Cendawan / Jamur {{ $selected->penyebab }}
+                        </div>
+                    </div>
+                </div>
+
+                <a href="{{ route('konsultasi.index') }}" class="btn-mango-gold" style="padding:11px 20px;font-size:13.5px;">
+                    Cek Gejala Ini &rarr;
+                </a>
+            </div>
+
+            <!-- Horizontal Scroll-Snap Photo Filmstrip (Bukan Grid Foto Kaku!) -->
+            @if ($gejalaWithPhotos->isNotEmpty())
+                <div style="margin-bottom: 30px;">
+                    <div class="filmstrip-header">
                         <div>
-                            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                                <span class="badge badge-emerald">{{ $selected->kode_penyakit }}</span>
-                                <span class="text-xs text-muted">{{ $sortedGejalas->count() }} gejala terkait</span>
-                            </div>
-                            <h2 style="font-size:23px;font-weight:800;letter-spacing:-0.02em;margin-top:4px;">
-                                {{ $selected->nama_penyakit }}
-                            </h2>
-                            <div class="text-sm text-muted scientific-name">{{ $selected->penyebab }}</div>
+                            <h3 class="section-title" style="margin-bottom:2px;">Galeri Filmstrip Foto Gejala</h3>
+                            <p class="text-xs text-muted">Geser menyamping atau gunakan tombol panah &bull; Klik foto untuk memperbesar</p>
+                        </div>
+                        <div style="display:flex;gap:6px;">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="scrollFilmstrip(-300)" aria-label="Geser kiri">&larr;</button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="scrollFilmstrip(300)" aria-label="Geser kanan">&rarr;</button>
                         </div>
                     </div>
 
-                    <a href="{{ route('konsultasi.index') }}" class="btn btn-outline btn-sm">
-                        Cek Gejala di Tanaman Saya &rarr;
-                    </a>
+                    <div class="filmstrip-track" id="symptomFilmstrip">
+                        @foreach ($gejalaWithPhotos as $np)
+                            <div class="filmstrip-item">
+                                <div
+                                    class="filmstrip-photo"
+                                    onclick="openImageLightbox('{{ $np->gejala->gambar_url }}', {{ Js::from($np->gejala->kode_gejala . ' — ' . $np->gejala->nama_gejala) }}, event)"
+                                >
+                                    <img
+                                        src="{{ $np->gejala->gambar_url }}"
+                                        alt="{{ $np->gejala->kode_gejala }}"
+                                        loading="lazy"
+                                    >
+                                    <span class="thumb-zoom-badge">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="11" cy="11" r="8"></circle>
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                            <line x1="11" y1="8" x2="11" y2="14"></line>
+                                            <line x1="8" y1="11" x2="14" y2="11"></line>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <div class="symptom-gallery-body">
+                                    <span class="badge badge-emerald" style="margin-bottom:5px;">{{ $np->gejala->kode_gejala }}</span>
+                                    <div class="text-xs text-muted">{{ $np->gejala->nama_gejala }}</div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
+            @endif
 
-                <!-- Detail Informasi -->
-                <div class="detail-list">
-                    <div class="detail-row">
-                        <div class="detail-label">Nama Ilmiah</div>
-                        <div class="scientific-name" style="font-weight:600;">{{ $selected->penyebab }}</div>
-                    </div>
-
-                    <div class="detail-row">
-                        <div class="detail-label">Patogen Penyebab</div>
-                        <div>Cendawan / jamur <span class="scientific-name">{{ $selected->penyebab }}</span></div>
-                    </div>
-
+            <!-- Ringkasan & Gejala Utama -->
+            <div style="margin-bottom: 28px; padding-top: 22px; border-top: 1px dashed var(--card-border);">
+                <div class="detail-list" style="margin-bottom:0;">
                     @if ($selected->deskripsi)
                         <div class="detail-row">
-                            <div class="detail-label">Ringkasan</div>
-                            <div style="line-height:1.68;">{{ $selected->deskripsi }}</div>
+                            <div class="detail-label">Ringkasan Penyakit</div>
+                            <div style="line-height:1.72;">{{ $selected->deskripsi }}</div>
                         </div>
                     @endif
-
                     <div class="detail-row" style="border-bottom:none;padding-bottom:0;">
-                        <div class="detail-label">Gejala Utama</div>
+                        <div class="detail-label">Daftar Gejala Klinis</div>
                         <div>
-                            @if ($sortedGejalas->isNotEmpty())
-                                <ul class="bullet-list" style="gap:6px;">
-                                    @foreach ($sortedGejalas as $np)
-                                        @if ($np->gejala)
-                                            <li>
-                                                <strong style="color:var(--brand-700);">{{ $np->gejala->kode_gejala }}</strong>
-                                                — {{ $np->gejala->nama_gejala }}
-                                            </li>
-                                        @endif
-                                    @endforeach
-                                </ul>
-                            @else
-                                <span class="text-muted">Belum ada data gejala terkait.</span>
-                            @endif
+                            <ul class="bullet-list" style="gap:6px;">
+                                @foreach ($sortedGejalas as $np)
+                                    @if ($np->gejala)
+                                        <li>
+                                            <strong style="color:var(--leaf-700);">{{ $np->gejala->kode_gejala }}</strong>
+                                            — {{ $np->gejala->nama_gejala }}
+                                        </li>
+                                    @endif
+                                @endforeach
+                            </ul>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- Galeri Foto Gejala Cloudinary -->
-                @if ($gejalaWithPhotos->isNotEmpty())
-                    <div style="margin: 24px 0; padding-top: 20px; border-top: 1px solid #EFF3F1;">
-                        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-                            <h3 class="section-title" style="margin-bottom:0;">Galeri Foto Gejala — {{ $selected->nama_penyakit }}</h3>
-                            <span class="text-xs text-muted">Klik foto mana saja untuk memperbesar</span>
-                        </div>
-                        <div class="symptom-gallery-grid">
-                            @foreach ($gejalaWithPhotos as $np)
-                                <div class="symptom-gallery-card">
-                                    <div
-                                        class="symptom-gallery-img-wrap"
-                                        onclick="openImageLightbox('{{ $np->gejala->gambar_url }}', {{ Js::from($np->gejala->kode_gejala . ' — ' . $np->gejala->nama_gejala) }}, event)"
-                                    >
-                                        <img
-                                            src="{{ $np->gejala->gambar_url }}"
-                                            alt="{{ $np->gejala->kode_gejala }}"
-                                            class="symptom-gallery-img"
-                                            loading="lazy"
-                                        >
-                                        <span class="thumb-zoom-badge" title="Perbesar">
-                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                                <circle cx="11" cy="11" r="8"></circle>
-                                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                                <line x1="11" y1="8" x2="11" y2="14"></line>
-                                                <line x1="8" y1="11" x2="14" y2="11"></line>
-                                            </svg>
-                                        </span>
-                                    </div>
-                                    <div class="symptom-gallery-body">
-                                        <span class="badge badge-emerald" style="margin-bottom:5px;">{{ $np->gejala->kode_gejala }}</span>
-                                        <div class="text-xs text-muted">{{ $np->gejala->nama_gejala }}</div>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
+            <!-- Cara Penanganan (Langkah Bernomor) -->
+            <div style="padding-top: 22px; border-top: 1px dashed var(--card-border);">
+                <h3 class="section-title" style="margin-bottom:14px;">Langkah Penanganan &amp; Pengendalian</h3>
+                @if ($selected->solusi && count($selected->solusi->langkah_list) > 0)
+                    <ol class="solution-steps">
+                        @foreach ($selected->solusi->langkah_list as $i => $langkah)
+                            <li class="solution-step-item">
+                                <span class="solution-step-num">{{ $i + 1 }}</span>
+                                <div style="line-height:1.65;">{{ $langkah }}</div>
+                            </li>
+                        @endforeach
+                    </ol>
+                @else
+                    <p class="text-muted">Belum ada data solusi penanganan.</p>
                 @endif
-
-                <!-- Cara Penanganan (Langkah Bernomor) -->
-                <div style="padding-top: 20px; border-top: 1px solid #EFF3F1;">
-                    <h3 class="section-title" style="margin-bottom:14px;">Cara Penanganan &amp; Pengendalian</h3>
-                    @if ($selected->solusi && count($selected->solusi->langkah_list) > 0)
-                        <ol class="solution-steps">
-                            @foreach ($selected->solusi->langkah_list as $i => $langkah)
-                                <li class="solution-step-item">
-                                    <span class="solution-step-num">{{ $i + 1 }}</span>
-                                    <div style="line-height:1.6;">{{ $langkah }}</div>
-                                </li>
-                            @endforeach
-                        </ol>
-                    @else
-                        <p class="text-muted">Belum ada data solusi penanganan.</p>
-                    @endif
-                </div>
             </div>
         @endif
     @endif
 </div>
+
+@push('scripts')
+<script>
+    function scrollFilmstrip(delta) {
+        const track = document.getElementById('symptomFilmstrip');
+        if (track) track.scrollBy({ left: delta, behavior: 'smooth' });
+    }
+</script>
+@endpush
 @endsection

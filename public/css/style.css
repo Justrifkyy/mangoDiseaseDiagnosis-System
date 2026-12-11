@@ -95,14 +95,12 @@ html, body {
     overflow-x: hidden;
 }
 
-/* Subtle organic botanical paper texture on public pages */
+/* Smooth warm sunlit orchard gradient — zero grid patterns */
 body.public-body {
     background-color: var(--cream-bg);
     background-image:
-        radial-gradient(circle at 12% 10%, rgba(246, 185, 59, 0.10), transparent 34%),
-        radial-gradient(circle at 88% 18%, rgba(27, 107, 68, 0.08), transparent 36%),
-        radial-gradient(rgba(20, 33, 27, 0.04) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 26px 26px;
+        radial-gradient(ellipse 65% 45% at 10% 4%, rgba(246, 185, 59, 0.14), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 92% 12%, rgba(27, 107, 68, 0.10), transparent 60%);
 }
 
 a {
@@ -1847,4 +1845,718 @@ textarea.form-control { min-height: 92px; resize: vertical; }
     body { background: #FFFFFF !important; }
     .app-main, .public-container { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
     .content-shell, .public-card-shell { border: none !important; box-shadow: none !important; padding: 0 !important; }
+}
+
+/* ==========================================================================
+   CREATIVE NON-GRID SECTIONS: Organic Waves, Interactive Mango Tree,
+   Fanned Photo Deck, Guided Quiz Deck & Horizontal Filmstrip
+   ========================================================================== */
+
+/* Full-bleed curved organic bands */
+.full-bleed-band {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    position: relative;
+}
+
+.band-wave-top,
+.band-wave-bottom {
+    display: block;
+    width: 100%;
+    height: 58px;
+    line-height: 0;
+}
+
+.band-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 56px 22px;
+}
+
+.band-sage {
+    background-color: #EBF3EC;
+}
+
+.band-warm {
+    background-color: #F7EFE0;
+}
+
+.band-forest {
+    background: linear-gradient(155deg, #0F1E17 0%, #153826 55%, #11241B 100%);
+    color: #FFFFFF;
+}
+
+/* Centered Creative Hero (No Boxy Container!) */
+.creative-hero-center {
+    text-align: center;
+    max-width: 860px;
+    margin: 12px auto 34px;
+    position: relative;
+}
+
+.creative-hero-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 5.2vw, 62px);
+    font-weight: 700;
+    line-height: 1.07;
+    letter-spacing: -0.028em;
+    color: var(--ink-950);
+    margin-bottom: 20px;
+}
+
+.creative-hero-h1 em {
+    font-style: italic;
+    color: var(--leaf-600);
+    position: relative;
+    display: inline-block;
+}
+
+.creative-hero-sub {
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: var(--ink-500);
+    max-width: 640px;
+    margin: 0 auto 30px;
+}
+
+.creative-hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 34px;
+}
+
+/* Floating Organic Photo Ribbon under Hero (Fanned Polaroids — NOT a grid!) */
+.hero-photo-fan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 18px 0 12px;
+    margin-bottom: 28px;
+    position: relative;
+}
+
+.fan-card {
+    width: 190px;
+    height: 225px;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 5px solid #FFFFFF;
+    box-shadow: 0 16px 36px rgba(16, 28, 22, 0.14);
+    position: relative;
+    margin: 0 -16px;
+    background: var(--ink-900);
+    cursor: zoom-in;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fan-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.fan-card-label {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(16, 28, 22, 0.8);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fan-card:nth-child(1) { transform: rotate(-9deg) translateY(18px); z-index: 1; }
+.fan-card:nth-child(2) { transform: rotate(-4deg) translateY(5px); z-index: 2; }
+.fan-card:nth-child(3) { transform: rotate(0deg) translateY(-8px) scale(1.06); z-index: 4; width: 210px; height: 245px; }
+.fan-card:nth-child(4) { transform: rotate(4deg) translateY(5px); z-index: 2; }
+.fan-card:nth-child(5) { transform: rotate(9deg) translateY(18px); z-index: 1; }
+
+.fan-card:hover {
+    transform: rotate(0deg) translateY(-18px) scale(1.09) !important;
+    z-index: 10 !important;
+    box-shadow: 0 24px 48px rgba(16, 28, 22, 0.24);
+}
+
+/* Interactive Mango Tree Hotspot Explorer */
+.tree-explorer-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 44px;
+    flex-wrap: wrap;
+}
+
+.tree-canvas-stage {
+    flex: 1 1 420px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 410px;
+}
+
+.tree-svg-art {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    filter: drop-shadow(0 18px 28px rgba(16, 28, 22, 0.12));
+}
+
+.tree-hotspot {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid var(--leaf-600);
+    color: var(--ink-950);
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(16, 28, 22, 0.15);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 5;
+}
+
+.tree-hotspot:hover,
+.tree-hotspot.active {
+    background: var(--ink-950);
+    color: #FFFFFF;
+    border-color: var(--mango-400);
+    transform: scale(1.08);
+}
+
+.hotspot-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--mango-500);
+    box-shadow: 0 0 0 4px rgba(232, 152, 26, 0.3);
+}
+
+.tree-hotspot.active .hotspot-dot {
+    background: #4ADE80;
+    box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.35);
+}
+
+.hotspot-bunga { top: 10%; left: 54%; }
+.hotspot-daun { top: 34%; left: 8%; }
+.hotspot-buah { top: 48%; right: 6%; }
+.hotspot-hama { bottom: 10%; left: 22%; }
+
+.tree-detail-panel {
+    flex: 1 1 420px;
+    background: #FFFFFF;
+    border-radius: 30px;
+    padding: 32px;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-md);
+}
+
+.tree-photo-strip {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 4px 0 8px;
+    margin: 16px 0 20px;
+    scrollbar-width: thin;
+}
+
+.tree-mini-shot {
+    flex: 0 0 108px;
+    height: 86px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: zoom-in;
+    border: 2px solid var(--card-border);
+}
+
+.tree-mini-shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.tree-mini-shot span {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    background: rgba(16, 28, 22, 0.8);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 999px;
+}
+
+/* Interactive Disease Story Switcher (Single Stage, No Boxes Grid!) */
+.story-switcher-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 7px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    margin-bottom: 34px;
+}
+
+.story-tab-btn {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: #C7D6CE;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.story-tab-btn:hover {
+    color: #FFFFFF;
+}
+
+.story-tab-btn.active {
+    background: var(--mango-400);
+    color: var(--ink-950);
+    box-shadow: 0 6px 18px rgba(246, 185, 59, 0.35);
+}
+
+.story-stage-pane {
+    display: none;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    animation: fadeSlideUp 0.32s ease-out;
+}
+
+.story-stage-pane.active {
+    display: flex;
+}
+
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.story-fan-visual {
+    flex: 1 1 360px;
+    position: relative;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.story-polaroid-main {
+    width: 300px;
+    height: 340px;
+    border-radius: 160px 160px 28px 28px;
+    overflow: hidden;
+    border: 6px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    position: relative;
+    z-index: 2;
+    cursor: zoom-in;
+}
+
+.story-polaroid-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.story-polaroid-sub {
+    position: absolute;
+    width: 155px;
+    height: 155px;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 5px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.32);
+    z-index: 3;
+    cursor: zoom-in;
+}
+
+.story-polaroid-sub.left {
+    left: 0;
+    bottom: 12px;
+    transform: rotate(-8deg);
+}
+
+.story-polaroid-sub.right {
+    right: 0;
+    top: 14px;
+    transform: rotate(7deg);
+}
+
+.story-polaroid-sub img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.story-copy-col {
+    flex: 1.15 1 400px;
+}
+
+/* ==========================================================================
+   CREATIVE ANALISIS PENYAKIT: Guided Typeform-Style Quiz Deck
+   ========================================================================== */
+
+.mode-switch-bar {
+    display: inline-flex;
+    padding: 5px;
+    border-radius: 999px;
+    background: var(--cream-surface);
+    border: 1px solid var(--card-border);
+    gap: 4px;
+}
+
+.mode-switch-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: var(--ink-500);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.mode-switch-btn.active {
+    background: var(--ink-950);
+    color: #FFFFFF;
+}
+
+.quiz-deck-shell {
+    background: linear-gradient(145deg, #FAF8F3 0%, #FFFFFF 100%);
+    border: 1.5px solid var(--card-border);
+    border-radius: 28px;
+    padding: 28px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow-sm);
+}
+
+.quiz-progress-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.quiz-dots-scroll {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px 0 12px;
+    margin-bottom: 18px;
+    scrollbar-width: none;
+}
+
+.quiz-dots-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.quiz-dot-btn {
+    flex: 0 0 auto;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--card-border);
+    background: #FFFFFF;
+    color: var(--ink-500);
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.quiz-dot-btn.current {
+    border-color: var(--ink-950);
+    background: var(--ink-950);
+    color: #FFFFFF;
+    transform: scale(1.06);
+}
+
+.quiz-dot-btn.answered-yes {
+    border-color: var(--leaf-600);
+    background: var(--leaf-100);
+    color: var(--leaf-700);
+}
+
+.quiz-dot-btn.answered-yes.current {
+    background: var(--leaf-600);
+    color: #FFFFFF;
+}
+
+.quiz-slide-stage {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    min-height: 310px;
+}
+
+.quiz-photo-frame {
+    flex: 0 0 320px;
+    height: 300px;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    border: 5px solid #FFFFFF;
+    box-shadow: var(--shadow-md);
+    background: var(--ink-900);
+    cursor: zoom-in;
+}
+
+.quiz-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.quiz-question-col {
+    flex: 1 1 320px;
+}
+
+.quiz-question-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink-950);
+    margin: 12px 0 24px;
+}
+
+.quiz-answer-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.btn-quiz-yes {
+    flex: 1 1 180px;
+    padding: 14px 20px;
+    border-radius: 16px;
+    border: 2px solid var(--leaf-600);
+    background: #FFFFFF;
+    color: var(--leaf-700);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-quiz-yes:hover,
+.btn-quiz-yes.selected {
+    background: var(--leaf-600);
+    color: #FFFFFF;
+    box-shadow: 0 10px 22px rgba(27, 107, 68, 0.28);
+    transform: translateY(-2px);
+}
+
+.btn-quiz-no {
+    flex: 1 1 160px;
+    padding: 14px 20px;
+    border-radius: 16px;
+    border: 2px solid var(--card-border);
+    background: var(--cream-bg);
+    color: var(--ink-700);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-quiz-no:hover,
+.btn-quiz-no.selected {
+    background: var(--ink-950);
+    border-color: var(--ink-950);
+    color: #FFFFFF;
+}
+
+.quiz-nav-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--card-border);
+}
+
+/* ==========================================================================
+   Horizontal Scroll-Snap Filmstrip Carousel (Informasi Penyakit — No Grid!)
+   ========================================================================== */
+
+.filmstrip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.filmstrip-track {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 6px 2px 16px;
+    scrollbar-width: thin;
+}
+
+.filmstrip-item {
+    flex: 0 0 265px;
+    scroll-snap-align: start;
+    background: #FFFFFF;
+    border: 1.5px solid var(--card-border);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow-xs);
+    transition: all 0.22s ease;
+}
+
+.filmstrip-item:hover {
+    border-color: var(--leaf-500);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.filmstrip-photo {
+    width: 100%;
+    height: 185px;
+    overflow: hidden;
+    position: relative;
+    cursor: zoom-in;
+    background: var(--cream-surface);
+}
+
+.filmstrip-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.filmstrip-photo:hover img {
+    transform: scale(1.07);
+}
+
+/* Editorial Formula Banner (Tentang Sistem — No 3-col grid!) */
+.formula-editorial-stage {
+    background: linear-gradient(135deg, #101C16 0%, #173F2B 100%);
+    color: #FFFFFF;
+    border-radius: 26px;
+    padding: 32px;
+    margin-bottom: 28px;
+}
+
+.formula-pill-box {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(246, 185, 59, 0.4);
+    border-radius: 16px;
+    padding: 14px 22px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 15px;
+    color: var(--mango-400);
+    margin: 14px 0;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+    .hero-photo-fan {
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding: 14px 10px 22px;
+        gap: 12px;
+    }
+
+    .fan-card,
+    .fan-card:nth-child(n) {
+        flex: 0 0 165px;
+        width: 165px;
+        height: 195px;
+        margin: 0;
+        transform: none !important;
+    }
+
+    .tree-canvas-stage {
+        min-height: 310px;
+    }
+
+    .tree-hotspot {
+        padding: 6px 11px;
+        font-size: 11.5px;
+    }
+
+    .tree-detail-panel {
+        padding: 22px 18px;
+    }
+
+    .story-polaroid-main {
+        width: 240px;
+        height: 270px;
+    }
+
+    .story-polaroid-sub {
+        width: 112px;
+        height: 112px;
+    }
+
+    .quiz-deck-shell {
+        padding: 18px;
+        border-radius: 22px;
+    }
+
+    .quiz-photo-frame {
+        flex: 1 1 100%;
+        width: 100%;
+        height: 230px;
+    }
+
+    .quiz-question-title {
+        font-size: 21px;
+    }
+
+    .band-inner {
+        padding: 38px 16px;
+    }
 }
