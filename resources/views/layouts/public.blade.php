@@ -7,26 +7,26 @@
     <title>@yield('title', 'Beranda') — Sistem Pakar Penyakit Mangga Harum Manis</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     @stack('styles')
 </head>
-<body>
+<body class="public-body">
 @php
     $isAdmin = auth()->check() && auth()->user()->isAdmin();
 @endphp
 
-<!-- Public Top Navigation Bar -->
-<header class="public-navbar">
-    <div class="public-nav-inner">
-        <a href="{{ route('home') }}" class="topbar-brand">
-            <span class="topbar-logo-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<!-- Floating Pill Public Navbar -->
+<div class="public-nav-wrap no-print">
+    <header class="public-navbar">
+        <a href="{{ route('home') }}" class="public-brand">
+            <span class="brand-leaf-pill">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
                     <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
                 </svg>
             </span>
-            <span class="topbar-brand-text">Pakar Mangga Harum Manis</span>
+            <span>Pakar Mangga</span>
         </a>
 
         <nav class="public-nav-links" aria-label="Navigasi utama">
@@ -78,7 +78,7 @@
                 <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
         </button>
-    </div>
+    </header>
 
     <!-- Mobile Dropdown Menu -->
     <div class="public-mobile-menu" id="publicMobileMenu">
@@ -86,14 +86,14 @@
         <a href="{{ route('konsultasi.index') }}" class="public-nav-link {{ request()->routeIs('konsultasi.*') ? 'active' : '' }}">Analisis Penyakit</a>
         <a href="{{ route('informasi.penyakit') }}" class="public-nav-link {{ request()->routeIs('informasi.penyakit') ? 'active' : '' }}">Informasi Penyakit</a>
         <a href="{{ route('informasi.sistem') }}" class="public-nav-link {{ request()->routeIs('informasi.sistem') ? 'active' : '' }}">Tentang Sistem</a>
-        <div class="sidebar-divider"></div>
+        <div style="height:1px;background:#E5E1D6;margin:6px 4px;"></div>
         @if ($isAdmin)
             <a href="{{ route('dashboard') }}" class="btn-nav-admin" style="justify-content:center;">Panel Admin</a>
         @else
             <a href="{{ route('login') }}" class="btn-nav-admin" style="justify-content:center;">Login Admin</a>
         @endif
     </div>
-</header>
+</div>
 
 <main class="public-container">
     @if (session('success'))
@@ -140,20 +140,20 @@
 
 <footer class="public-footer">
     <div class="public-footer-inner">
-        <div style="display:flex;align-items:center;gap:10px;">
-            <span class="topbar-logo-icon" style="width:28px;height:28px;border-radius:8px;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <div style="display:flex;align-items:center;gap:12px;">
+            <span class="brand-leaf-pill" style="width:34px;height:34px;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
                     <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
                 </svg>
             </span>
             <div>
-                <div style="font-weight:700;color:#FFFFFF;">Sistem Pakar Penyakit Mangga Harum Manis</div>
-                <div style="font-size:12px;color:#8CA197;">Desa A'bbulosibatang, Kabupaten Maros</div>
+                <div class="font-display" style="font-size:16px;font-weight:700;color:#FFFFFF;">Sistem Pakar Penyakit Mangga Harum Manis</div>
+                <div style="font-size:12px;color:#8CA197;">Desa A'bbulosibatang, Kabupaten Maros, Sulawesi Selatan</div>
             </div>
         </div>
         <div style="font-size:12.5px;color:#9BB0A6;">
-            Validasi Pakar: Pak Asaan (BRIN Makassar) &bull; Universitas Muslim Indonesia | 2027
+            Pakar: Pak Asaan (BRIN Makassar) &bull; Universitas Muslim Indonesia | 2027
         </div>
     </div>
 </footer>
@@ -165,7 +165,7 @@
             <img id="lightboxImage" src="" alt="Foto Gejala">
         </div>
         <div class="lightbox-caption">
-            <div id="lightboxCaption" style="font-size:13.5px;font-weight:600;color:#111916;"></div>
+            <div id="lightboxCaption" style="font-size:13.5px;font-weight:600;color:#14211B;"></div>
             <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('imageLightboxModal')">Tutup</button>
         </div>
     </div>

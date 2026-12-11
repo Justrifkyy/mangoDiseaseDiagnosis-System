@@ -205,7 +205,7 @@
         <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#FFFFFF;" id="floatingResetBtn">
             Reset
         </button>
-        <button type="button" class="btn btn-hero-emerald btn-sm" style="padding:9px 16px;" id="floatingSubmitBtn">
+        <button type="button" class="btn-mango-gold" style="padding:9px 18px;font-size:13.5px;" id="floatingSubmitBtn">
             Proses &rarr;
         </button>
     </div>

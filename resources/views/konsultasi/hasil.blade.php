@@ -13,8 +13,11 @@
     $matchedRules = $skorDetail['matched_rules'] ?? [];
     $candidates = $skorDetail['candidates'] ?? [];
     $persentase = (float) ($hasil?->persentase ?? 0);
-    $barClass = $persentase < 50 ? 'danger' : ($persentase < 70 ? 'warning' : '');
     $firstSymptomPhoto = $konsultasi->gejalas->first(fn ($g) => $g->gambar_url)?->gambar_url;
+
+    // Kalkulasi dashoffset SVG Circular Ring (r = 50 -> circumference ≈ 314.16)
+    $circumference = 314.16;
+    $dashOffset = $circumference * (1 - min(100, max(0, $persentase)) / 100);
 @endphp
 
 <div class="{{ $adminDetail ? '' : 'public-card-shell' }}">
@@ -49,7 +52,6 @@
     </div>
 
     @if (!$adminDetail)
-        <!-- 3-Step Stepper (Step 3 Active) -->
         <div class="stepper no-print">
             <div class="step-item completed">
                 <span class="step-circle">&check;</span>
@@ -108,43 +110,58 @@
             </div>
         @endif
 
-        <!-- Main Result Hero Card -->
-        <div class="result-card">
-            <div class="result-icon-box">
-                @if ($firstSymptomPhoto)
-                    <img src="{{ $firstSymptomPhoto }}" alt="{{ $penyakit->nama_penyakit }}">
-                @else
-                    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
-                    </svg>
-                @endif
+        <!-- Editorial Result Hero + Circular SVG Confidence Ring -->
+        <div class="result-hero-editorial">
+            <div class="cta-organic-glow" aria-hidden="true"></div>
+
+            <div class="result-hero-main" style="position:relative;z-index:2;">
+                <div class="result-photo-arch">
+                    @if ($firstSymptomPhoto)
+                        <img src="{{ $firstSymptomPhoto }}" alt="{{ $penyakit->nama_penyakit }}">
+                    @else
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F6B93B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                        </svg>
+                    @endif
+                </div>
+
+                <div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <span class="badge" style="background:rgba(246,185,59,0.22);color:#F6B93B;">Penyakit Terdeteksi</span>
+                        <span class="badge" style="background:rgba(255,255,255,0.14);color:#FFFFFF;">{{ $penyakit->kode_penyakit }}</span>
+                    </div>
+                    <div class="result-disease-name">
+                        {{ $penyakit->nama_penyakit }}
+                    </div>
+                    <div class="text-sm scientific-name" style="color:#C7D6CE;">
+                        Penyebab: {{ $penyakit->penyebab }}
+                    </div>
+                </div>
             </div>
 
-            <div class="result-body">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <span class="badge badge-emerald">Penyakit Terdeteksi</span>
-                    <span class="badge badge-dark">{{ $penyakit->kode_penyakit }}</span>
-                </div>
-                <div class="result-disease-name">
-                    {{ $penyakit->nama_penyakit }}
-                </div>
-                <div class="text-sm text-muted scientific-name" style="margin-bottom: 18px;">
-                    Penyebab: {{ $penyakit->penyebab }}
-                </div>
-
-                <div class="text-sm" style="font-weight:700;margin-bottom:7px;">Tingkat Keyakinan (Naive Bayes):</div>
-                <div class="progress-row">
-                    <div class="progress-track">
-                        <div class="progress-fill {{ $barClass }}" style="width: {{ min(100, max(0, $persentase)) }}%;"></div>
-                    </div>
-                    <div class="progress-percent">{{ number_format($persentase, 2, ',', '.') }}%</div>
+            <!-- SVG Circular Confidence Ring -->
+            <div class="confidence-ring-wrap" style="position:relative;z-index:2;" title="Tingkat Keyakinan Naive Bayes">
+                <svg class="confidence-ring-svg" viewBox="0 0 120 120">
+                    <circle class="confidence-ring-bg" cx="60" cy="60" r="50"></circle>
+                    <circle
+                        class="confidence-ring-fg {{ $lowConfidence ? 'low' : '' }}"
+                        cx="60"
+                        cy="60"
+                        r="50"
+                        stroke-dasharray="{{ $circumference }}"
+                        stroke-dashoffset="{{ number_format($dashOffset, 2, '.', '') }}"
+                    ></circle>
+                </svg>
+                <div class="confidence-ring-center">
+                    <div class="confidence-ring-val">{{ number_format($persentase, 1, ',', '.') }}%</div>
+                    <div class="confidence-ring-lbl">Keyakinan</div>
                 </div>
             </div>
         </div>
 
         <!-- Quick Action Buttons -->
-        <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;">
+        <div class="no-print" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;">
             <a href="{{ route('informasi.penyakit', ['id' => $penyakit->id_penyakit]) }}" class="btn btn-outline">
                 Lihat Detail Penyakit
             </a>
@@ -158,7 +175,7 @@
 
         <!-- Solusi Penanganan (Langkah Bernomor) -->
         <div class="card" id="solusiPenangananSection" style="margin-bottom: 22px;">
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
                 <span class="badge badge-emerald">Rekomendasi Pakar</span>
                 <h3 class="section-title" style="margin-bottom:0;">Solusi Penanganan — {{ $penyakit->nama_penyakit }}</h3>
             </div>
@@ -167,7 +184,7 @@
                     @foreach ($solusi->langkah_list as $i => $langkah)
                         <li class="solution-step-item">
                             <span class="solution-step-num">{{ $i + 1 }}</span>
-                            <div style="line-height:1.6;">{{ $langkah }}</div>
+                            <div style="line-height:1.65;">{{ $langkah }}</div>
                         </li>
                     @endforeach
                 </ol>
@@ -176,12 +193,12 @@
             @endif
         </div>
 
-        <!-- Gejala yang Dipilih (dengan foto mini) -->
+        <!-- Gejala yang Dipilih -->
         <div class="card" style="margin-bottom: 22px;">
             <h3 class="section-title" style="margin-bottom:14px;">Gejala yang Dipilih ({{ $konsultasi->gejalas->count() }})</h3>
             <div style="display:flex;flex-direction:column;gap:10px;">
                 @foreach ($konsultasi->gejalas as $g)
-                    <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #EFF3F1;border-radius:10px;background:#F8FBF9;">
+                    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--card-border);border-radius:16px;background:var(--cream-bg);">
                         @if ($g->gambar_url)
                             <img
                                 src="{{ $g->gambar_url }}"
@@ -193,7 +210,7 @@
                         @endif
                         <div>
                             <span class="badge badge-dark" style="font-size:11px;margin-bottom:3px;">{{ $g->kode_gejala }}</span>
-                            <div class="text-sm" style="font-weight:500;">{{ $g->nama_gejala }}</div>
+                            <div class="text-sm" style="font-weight:600;">{{ $g->nama_gejala }}</div>
                         </div>
                     </div>
                 @endforeach
@@ -216,7 +233,7 @@
                                 </div>
                                 <strong>{{ number_format($cand['percentage'], 2, ',', '.') }}%</strong>
                             </div>
-                            <div class="progress-track" style="height:10px;">
+                            <div class="progress-track">
                                 <div class="progress-fill" style="width: {{ min(100, max(0, $cand['percentage'])) }}%;"></div>
                             </div>
                         </div>
@@ -292,7 +309,7 @@
         const el = document.getElementById('solusiPenangananSection');
         if (!el) return;
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        el.style.borderColor = '#15803D';
+        el.style.borderColor = '#1B6B44';
         setTimeout(() => { el.style.borderColor = ''; }, 1400);
     }
 </script>
