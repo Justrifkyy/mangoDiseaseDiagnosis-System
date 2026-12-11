@@ -26,6 +26,11 @@ class Gejala extends Model
 
         // Jika tersimpan sebagai URL Cloudinary / eksternal
         if (str_starts_with($this->gambar, 'http://') || str_starts_with($this->gambar, 'https://')) {
+            // Sisipkan optimasi otomatis Cloudinary (format WebP/AVIF, kualitas otomatis, maks lebar 900px)
+            if (str_contains($this->gambar, 'res.cloudinary.com') && str_contains($this->gambar, '/image/upload/') && !str_contains($this->gambar, '/f_auto,')) {
+                return str_replace('/image/upload/', '/image/upload/f_auto,q_auto,w_900,c_limit/', $this->gambar);
+            }
+
             return $this->gambar;
         }
 

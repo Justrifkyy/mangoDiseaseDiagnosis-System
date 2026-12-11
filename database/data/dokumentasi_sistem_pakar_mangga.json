@@ -1503,92 +1503,92 @@
             {
                 "kode": "G01",
                 "nama": "Bercak/bintik hitam pada kulit buah, awalnya kecil lalu membesar",
-                "gambar": "images/gejala/G01.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008066/pakar-mangga/gejala/G01.png"
             },
             {
                 "kode": "G02",
                 "nama": "Bercak coklat atau hitam, sedikit cekung, pada permukaan buah",
-                "gambar": "images/gejala/G02.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008072/pakar-mangga/gejala/G02.png"
             },
             {
                 "kode": "G03",
                 "nama": "Bercak meluas dan menyebabkan buah busuk dan tidak layak konsumsi",
-                "gambar": "images/gejala/G03.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008079/pakar-mangga/gejala/G03.png"
             },
             {
                 "kode": "G04",
                 "nama": "Massa spora oranye/merah jambu (salmon) keluar dari bercak pada cuaca lembap",
-                "gambar": "images/gejala/G04.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008085/pakar-mangga/gejala/G04.png"
             },
             {
                 "kode": "G05",
                 "nama": "Bercak coklat kehitaman pada bunga dan daun; bunga pada malai menjadi kehitaman",
-                "gambar": "images/gejala/G05.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008091/pakar-mangga/gejala/G05.png"
             },
             {
                 "kode": "G06",
                 "nama": "Gejala berkembang cepat pada kelembapan tinggi dan awal musim hujan",
-                "gambar": "images/gejala/G06.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008095/pakar-mangga/gejala/G06.jpg"
             },
             {
                 "kode": "G07",
                 "nama": "Bercak putih seperti tepung pada daun muda dan malai bunga",
-                "gambar": "images/gejala/G07.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008098/pakar-mangga/gejala/G07.jpg"
             },
             {
                 "kode": "G08",
                 "nama": "Daun muda dan bunga tertutup lapisan tepung putih; daun tua bercak coklat keunguan",
-                "gambar": "images/gejala/G08.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008101/pakar-mangga/gejala/G08.jpg"
             },
             {
                 "kode": "G09",
                 "nama": "Lesi nekrotik menyebabkan daun mengeriting; buah muda dapat gugur",
-                "gambar": "images/gejala/G09.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008104/pakar-mangga/gejala/G09.jpg"
             },
             {
                 "kode": "G10",
                 "nama": "Buah tetap kecil, tidak berkembang sempurna, permukaan retak (jaringan gabus)",
-                "gambar": "images/gejala/G10.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008107/pakar-mangga/gejala/G10.jpg"
             },
             {
                 "kode": "G11",
                 "nama": "Bunga banyak yang steril dan rontok sebelum menjadi buah",
-                "gambar": "images/gejala/G11.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008110/pakar-mangga/gejala/G11.jpg"
             },
             {
                 "kode": "G12",
                 "nama": "Jaringan di bawah lapisan tepung terlihat hijau tua dan basah",
-                "gambar": "images/gejala/G12.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008113/pakar-mangga/gejala/G12.jpg"
             },
             {
                 "kode": "G13",
                 "nama": "Lapisan hitam tipis menutupi permukaan daun dan ranting",
-                "gambar": "images/gejala/G13.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008116/pakar-mangga/gejala/G13.jpg"
             },
             {
                 "kode": "G14",
                 "nama": "Lapisan hitam menebal dan meluas hingga seluruh permukaan daun tertutup",
-                "gambar": "images/gejala/G14.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008119/pakar-mangga/gejala/G14.jpg"
             },
             {
                 "kode": "G15",
                 "nama": "Ada embun madu dari hama seperti kutu putih, kutu sisik, atau wereng mangga",
-                "gambar": "images/gejala/G15.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008122/pakar-mangga/gejala/G15.jpg"
             },
             {
                 "kode": "G16",
                 "nama": "Populasi hama (kutu putih, kutu sisik, wereng) tidak terkendali di kebun",
-                "gambar": "images/gejala/G16.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008125/pakar-mangga/gejala/G16.jpg"
             },
             {
                 "kode": "G17",
                 "nama": "Lapisan hitam mengganggu fungsi daun sebagai tempat fotosintesis",
-                "gambar": "images/gejala/G17.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008129/pakar-mangga/gejala/G17.jpg"
             },
             {
                 "kode": "G18",
                 "nama": "Pertumbuhan dan metabolisme terhambat, meski daun tidak selalu langsung rontok",
-                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797007722/pakar-mangga/gejala/G18.jpg"
+                "gambar": "https://res.cloudinary.com/ds2mfe74p/image/upload/v1797008136/pakar-mangga/gejala/G18.png"
             }
         ],
         "likelihoods": {

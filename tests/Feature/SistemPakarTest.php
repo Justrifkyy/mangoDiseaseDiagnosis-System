@@ -30,12 +30,13 @@ class SistemPakarTest extends TestCase
             ->assertSee('Embun Jelaga')
             ->assertSee('Login Admin');
 
-        // Analisis Penyakit (pertanyaan gejala)
+        // Analisis Penyakit (pertanyaan gejala + foto Cloudinary)
         $this->get('/analisis')
             ->assertOk()
             ->assertSee('Analisis Penyakit Mangga')
             ->assertSee('G01')
-            ->assertSee('G18');
+            ->assertSee('G18')
+            ->assertSee('res.cloudinary.com/ds2mfe74p/image/upload/f_auto,q_auto');
 
         // Alias /konsultasi redirect ke /analisis
         $this->get('/konsultasi')->assertRedirect('/analisis');
@@ -82,6 +83,16 @@ class SistemPakarTest extends TestCase
             ->assertSee('Antraknosa')
             ->assertSee('Pak Rahman')
             ->assertSee('R1');
+
+        // Uji salah satu rule baru dari 85 rule (R6: IF G02 AND G11 THEN P01)
+        $newRuleIds = Gejala::whereIn('kode_gejala', ['G02', 'G11'])->pluck('id_gejala')->all();
+        $this->post('/analisis/proses', ['gejala' => $newRuleIds]);
+        $kNew = Konsultasi::latest('id_konsultasi')->first();
+
+        $this->get('/analisis/hasil/' . $kNew->id_konsultasi)
+            ->assertOk()
+            ->assertSee('Antraknosa')
+            ->assertSee('R6');
 
         // Analisis fallback (G04 + G03 tanpa rule penuh)
         $fallbackIds = Gejala::whereIn('kode_gejala', ['G04', 'G03'])->pluck('id_gejala')->all();

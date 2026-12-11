@@ -64,7 +64,7 @@ class CloudinaryService
 
         $endpoint = "https://api.cloudinary.com/v1_1/{$this->cloudName}/image/upload";
 
-        $response = Http::timeout(60)
+        $response = Http::timeout(120)
             ->attach('file', fopen($filePath, 'r'), $fileName)
             ->post($endpoint, array_merge($paramsToSign, [
                 'api_key'   => $this->apiKey,
