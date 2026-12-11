@@ -24,7 +24,7 @@ class SistemPakarTest extends TestCase
         // Beranda
         $this->get('/')
             ->assertOk()
-            ->assertSee('Sistem Pakar Diagnosis Penyakit Mangga Harum Manis')
+            ->assertSeeText('Sistem Pakar Diagnosis Penyakit Mangga Harum Manis')
             ->assertSee('Antraknosa')
             ->assertSee('Embun Tepung')
             ->assertSee('Embun Jelaga')

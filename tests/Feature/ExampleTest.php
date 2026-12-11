@@ -17,6 +17,6 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200)
-            ->assertSee('Sistem Pakar Diagnosis Penyakit Mangga Harum Manis');
+            ->assertSeeText('Sistem Pakar Diagnosis Penyakit Mangga Harum Manis');
     }
 }
