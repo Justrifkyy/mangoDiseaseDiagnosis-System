@@ -1990,22 +1990,25 @@ textarea.form-control { min-height: 92px; resize: vertical; }
     box-shadow: 0 24px 48px rgba(16, 28, 22, 0.24);
 }
 
-/* Interactive Mango Tree Hotspot Explorer */
+/* Interactive Mango Tree Hotspot Explorer (Terkunci 2 sisi: Teks kiri, Pohon kanan — tidak pernah melompat ke bawah!) */
 .tree-explorer-wrap {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     align-items: center;
-    justify-content: space-between;
     gap: 44px;
-    flex-wrap: wrap;
+}
+
+.tree-info-col {
+    min-width: 0;
 }
 
 .tree-canvas-stage {
-    flex: 1 1 420px;
+    min-width: 0;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 410px;
+    min-height: 430px;
 }
 
 .tree-svg-art {
@@ -2055,15 +2058,17 @@ textarea.form-control { min-height: 92px; resize: vertical; }
 }
 
 .hotspot-bunga { top: 10%; left: 54%; }
-.hotspot-daun { top: 34%; left: 8%; }
-.hotspot-buah { top: 48%; right: 6%; }
-.hotspot-hama { bottom: 10%; left: 22%; }
+.hotspot-daun { top: 34%; left: 6%; }
+.hotspot-buah { top: 48%; right: 4%; }
+.hotspot-hama { bottom: 10%; left: 20%; }
 
 .tree-detail-panel {
-    flex: 1 1 420px;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
     background: #FFFFFF;
-    border-radius: 30px;
-    padding: 32px;
+    border-radius: 28px;
+    padding: 28px;
     border: 1px solid var(--card-border);
     box-shadow: var(--shadow-md);
 }
@@ -2072,8 +2077,9 @@ textarea.form-control { min-height: 92px; resize: vertical; }
     display: flex;
     gap: 10px;
     overflow-x: auto;
+    max-width: 100%;
     padding: 4px 0 8px;
-    margin: 16px 0 20px;
+    margin: 14px 0 18px;
     scrollbar-width: thin;
 }
 
@@ -2518,8 +2524,14 @@ textarea.form-control { min-height: 92px; resize: vertical; }
         transform: none !important;
     }
 
+    .tree-explorer-wrap {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
     .tree-canvas-stage {
         min-height: 310px;
+        order: -1;
     }
 
     .tree-hotspot {

@@ -65,11 +65,6 @@
 
 <!-- 1. CENTERED ORGANIC HERO + FANNED PHOTO RIBBON -->
 <section class="creative-hero-center">
-    <div class="hero-eyebrow">
-        <span class="pulse-dot"></span>
-        <span>Desa A'bbulosibatang, Maros &bull; Pakar BRIN Makassar &bull; Gratis Tanpa Login</span>
-    </div>
-
     <h1 class="creative-hero-h1">Sistem Pakar Diagnosis Penyakit <em>Mangga Harum Manis<svg class="editorial-underline" viewBox="0 0 260 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9C55 2 145 2 257 8" stroke="#E8981A" stroke-width="4" stroke-linecap="round"/></svg></em></h1>
 
     <p class="creative-hero-sub">
@@ -127,16 +122,33 @@
 
     <div class="band-sage">
         <div class="band-inner">
-            <div style="max-width:650px;margin-bottom:34px;">
-                <span class="badge badge-emerald">Eksplorasi Interaktif</span>
-                <h2 class="editorial-h2">Sentuh Bagian Tanaman Mangga yang Bermasalah</h2>
-                <p class="text-muted">
-                    Tidak tahu harus mulai dari mana? Klik titik pada ilustrasi pohon mangga di bawah ini untuk melihat gejala lapangan dan foto aslinya pada setiap bagian tanaman.
-                </p>
-            </div>
-
             <div class="tree-explorer-wrap">
-                <!-- Left: Custom Illustrated Mango Tree + Interactive Hotspots -->
+                <!-- Left: Heading + Dynamic Detail Panel (terkunci di samping pohon, tidak pernah turun ke bawah!) -->
+                <div class="tree-info-col">
+                    <div style="margin-bottom:22px;">
+                        <span class="badge badge-emerald">Eksplorasi Interaktif</span>
+                        <h2 class="editorial-h2" style="font-size:34px;">Sentuh Bagian Tanaman Mangga yang Bermasalah</h2>
+                        <p class="text-muted text-sm">
+                            Tidak tahu harus mulai dari mana? Klik titik pada ilustrasi pohon mangga di samping untuk melihat gejala lapangan dan foto aslinya pada setiap bagian tanaman.
+                        </p>
+                    </div>
+
+                    <div class="tree-detail-panel" id="treeDetailPanel">
+                        <span class="badge badge-mango" id="treeBadge">Bagian Buah</span>
+                        <h3 class="font-display" style="font-size:24px;margin:10px 0 8px;" id="treeTitle">Gejala pada Buah Mangga</h3>
+                        <p class="text-muted text-sm" style="line-height:1.7;" id="treeDesc"></p>
+
+                        <div class="tree-photo-strip" id="treePhotoStrip"></div>
+
+                        <div style="padding:12px 15px;border-radius:14px;background:var(--leaf-50);border:1px solid var(--leaf-100);font-size:13px;color:var(--leaf-700);font-weight:600;margin-bottom:18px;" id="treeHint"></div>
+
+                        <a href="{{ route('konsultasi.index') }}" id="treeCtaLink" class="btn btn-primary btn-full">
+                            Periksa Gejala Ini di Analisis Penyakit &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Custom Illustrated Mango Tree + Interactive Hotspots (Tetap di sebelah kanan!) -->
                 <div class="tree-canvas-stage">
                     <svg class="tree-svg-art" viewBox="0 0 420 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi Pohon Mangga Harum Manis">
                         <!-- Sun glow behind tree -->
@@ -203,21 +215,6 @@
                     <button type="button" class="tree-hotspot hotspot-hama" data-tree-part="hama">
                         <span class="hotspot-dot"></span> Hama &amp; Kebun
                     </button>
-                </div>
-
-                <!-- Right: Dynamic Detail Panel -->
-                <div class="tree-detail-panel" id="treeDetailPanel">
-                    <span class="badge badge-mango" id="treeBadge">Bagian Buah</span>
-                    <h3 class="font-display" style="font-size:26px;margin:10px 0 8px;" id="treeTitle">Gejala pada Buah Mangga</h3>
-                    <p class="text-muted text-sm" style="line-height:1.7;" id="treeDesc"></p>
-
-                    <div class="tree-photo-strip" id="treePhotoStrip"></div>
-
-                    <div style="padding:12px 15px;border-radius:14px;background:var(--leaf-50);border:1px solid var(--leaf-100);font-size:13px;color:var(--leaf-700);font-weight:600;margin-bottom:18px;" id="treeHint"></div>
-
-                    <a href="{{ route('konsultasi.index') }}" id="treeCtaLink" class="btn btn-primary btn-full">
-                        Periksa Gejala Ini di Analisis Penyakit &rarr;
-                    </a>
                 </div>
             </div>
         </div>
