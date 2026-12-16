@@ -1,6 +1,7 @@
 {
   "version": 2,
   "framework": null,
+  "regions": ["sin1"],
   "outputDirectory": "public",
   "buildCommand": "echo 'Laravel static assets ready'",
   "functions": {
@@ -11,10 +12,16 @@
   "routes": [
     {
       "src": "/(css|js|images)/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
       "dest": "/$1/$2"
     },
     {
       "src": "/(favicon\\.ico|robots\\.txt)",
+      "headers": {
+        "Cache-Control": "public, max-age=86400"
+      },
       "dest": "/$1"
     },
     {
@@ -27,6 +34,7 @@
     "APP_DEBUG": "false",
     "APP_LOCALE": "id",
     "APP_FALLBACK_LOCALE": "id",
+    "BCRYPT_ROUNDS": "10",
     "APP_CONFIG_CACHE": "/tmp/config.php",
     "APP_EVENTS_CACHE": "/tmp/events.php",
     "APP_PACKAGES_CACHE": "/tmp/packages.php",
@@ -34,7 +42,10 @@
     "APP_SERVICES_CACHE": "/tmp/services.php",
     "VIEW_COMPILED_PATH": "/tmp/storage/framework/views",
     "CACHE_STORE": "array",
-    "SESSION_DRIVER": "cookie",
+    "SESSION_DRIVER": "database",
+    "SESSION_LIFETIME": "120",
+    "SESSION_SECURE_COOKIE": "true",
+    "SESSION_SAME_SITE": "lax",
     "QUEUE_CONNECTION": "sync",
     "LOG_CHANNEL": "stderr"
   }
